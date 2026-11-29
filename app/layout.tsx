@@ -17,7 +17,7 @@ const description =
 
 export const metadata: Metadata = {
   // Used to build absolute URLs (Open Graph image etc). Override per environment.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://dxg.agency"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://dxg-website-v3.vercel.app"),
   title: {
     default: "DXG — Digital Xperience Group | Event Production & AV",
     template: "%s | DXG",
