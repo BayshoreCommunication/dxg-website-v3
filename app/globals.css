@@ -1,26 +1,314 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Design tokens ─────────────────────────────────────────────
+   Source of truth: Figma → Variables → "DXG Live Tokens" + Effect styles.
+   Keep names 1:1 with Figma so design and code speak the same language.
+   Spacing: Figma's space scale (4,6,8,12,16,20,24,32,40,48,64,80,96,128)
+   matches Tailwind's default 4px scale (p-1, p-1.5, p-2, p-3 … p-32). */
+@theme {
+  /* Surfaces */
+  --color-background: #080d12;
+  --color-card: #13181c;
+  --color-surface: #202326;
+  --color-surface-raised: #2a2f31;
+
+  /* Brand */
+  --color-primary: #1fbcea;
+  --color-primary-foreground: #080d12; /* text on primary */
+  --color-brand-blue: #0083d5;
+
+  /* Text */
+  --color-foreground: #ffffff;
+  --color-muted-foreground: #b2b8bd;
+  --color-case-copy: rgb(255 255 255 / 0.85);
+
+  /* Lines & fills (white / primary at Figma opacities) */
+  --color-border: rgb(255 255 255 / 0.1);
+  --color-input: rgb(255 255 255 / 0.18);
+  --color-outline-button: rgb(255 255 255 / 0.3);
+  --color-chip-border: rgb(255 255 255 / 0.2);
+  --color-number-outline: rgb(255 255 255 / 0.18);
+  --color-scroll-cue: rgb(255 255 255 / 0.4);
+  --color-icon-tile: rgb(31 188 234 / 0.1);
+  --color-primary-border-hover: rgb(31 188 234 / 0.6);
+
+  /* Not in Figma — states the design implies */
+  --color-primary-hover: #4dcbf0;
+  --color-destructive: #f87171;
+
+  /* Radius */
+  --radius-button: 10px;
+  --radius-icon-tile: 16px;
+  --radius-card: 20px;
+  --radius-feature: 24px;
+  /* pills: Tailwind's rounded-full (= Figma radius/full 9999) */
+
+  /* Effects */
+  --shadow-glow: 0 10px 40px -10px rgb(31 188 234 / 0.55);
+  --shadow-card: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+
+  /* Motion (CSS side; JS side lives in lib/motion.ts) */
+  --ease-expo: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-josefin-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Global container: use `site-container` on every section wrapper ──
+   Screen size                 Container width
+   Mobile 360–430 / Tablet 768  100% fluid (with side gutter)
+   1024px (tablet/small laptop) 960px
+   1280px – 1440px (desktop)    1200px
+   1920px+ (wide desktop)       1440px max                          */
+@utility site-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+
+  @media (width >= 1024px) {
+    max-width: 960px;
+    padding-inline: 0;
+  }
+  @media (width >= 1280px) {
+    max-width: 1200px;
+  }
+  @media (width >= 1920px) {
+    max-width: 1440px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Typography — mirrors the Figma "DXG Live" text styles (desktop, 1440) ──
+   Use: <h1 className="type-display-h1">. Large styles scale down fluidly on
+   small screens and hit the exact Figma size at 1440px. */
+@utility type-display-h1 {
+  font-size: clamp(2.5rem, 2.1249rem + 1.539vw, 3.51rem);
+  line-height: 1.0808;
+  letter-spacing: -0.0199em;
+  font-weight: 600;
+}
+@utility type-section-h2 {
+  font-size: clamp(2.25rem, 1.8786rem + 1.5238vw, 3.25rem);
+  line-height: 1.0808;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+@utility type-statement {
+  font-size: clamp(2rem, 1.6286rem + 1.5238vw, 3rem);
+  line-height: 1;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-outline-l {
+  font-size: clamp(2.5rem, 2.0357rem + 1.9048vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-outline-m {
+  font-size: clamp(2rem, 1.6286rem + 1.5238vw, 3rem);
+  line-height: 1;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-case-title {
+  font-size: clamp(1.5rem, 1.3607rem + 0.5714vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility type-process-title {
+  font-size: 1.5rem;
+  line-height: 1.3333;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility type-stat-value {
+  font-size: 1.5rem;
+  line-height: 1.3333;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-quote {
+  font-size: 1.5rem;
+  line-height: 1.375;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-pull-quote {
+  font-size: 1.5rem;
+  line-height: 1.3333;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-card-title-l {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility type-card-title-m {
+  font-size: 1.125rem;
+  line-height: 1.5556;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility type-body-l {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-banner-body {
+  font-size: 1.125rem;
+  line-height: 1.5556;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-body-m {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-person-name {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-body-s {
+  font-size: 0.875rem;
+  line-height: 1.6286;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-caption {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-nav-link {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-service-number {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-footer-heading {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+@utility type-button-l {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.025em;
+  font-weight: 600;
+}
+@utility type-button-banner {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+@utility type-button-s {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  letter-spacing: 0.025em;
+  font-weight: 600;
+}
+@utility type-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.24em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+@utility type-label-caps {
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+@utility type-chip {
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+@utility type-legal {
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* Text Build headline — Figma: SemiBold 128/124, -3.2px (not a shared text style).
+   Sized against its container (needs an `@container` ancestor): Figma ratio is
+   128 / 1152 = 11.1% of the content column, so it keeps that proportion on every width. */
+@utility type-hero-headline {
+  font-size: clamp(2.75rem, 11.1cqi, 10rem);
+  line-height: 0.97;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+/* Pillar title (What We Do) — Figma: SemiBold 36/44, -0.5px (not a shared text style). */
+@utility type-pillar-title {
+  font-size: clamp(1.875rem, 1.65rem + 0.6vw, 2.25rem);
+  line-height: 1.222;
+  letter-spacing: -0.014em;
+  font-weight: 600;
+}
+
+/* Outlined numerals — Figma: no fill, 1.5px stroke in color/number-outline. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-number-outline);
+  paint-order: stroke fill;
+}
+
+/* Trim the line box to cap height + baseline so text centres optically next to icons.
+   Josefin Sans has tall ascent metrics, which otherwise make labels sit off-centre. */
+@utility text-trim {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Menu overlay links — Figma: SemiBold 80/92, -1.6px on a 1440×900 frame.
+   Scales with the smaller of viewport width/height so the list always fits. */
+@utility type-menu-link {
+  font-size: clamp(2.5rem, min(5.556vw, 8.889vh), 5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* ── Base ───────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground type-body-m;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-primary;
+  }
 }
