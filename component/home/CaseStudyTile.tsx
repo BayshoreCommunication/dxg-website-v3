@@ -23,6 +23,7 @@ export default function CaseStudyTile({ study, variant }: CaseStudyTileProps) {
         alt={`${study.title} — event production by DXG`}
         fill
         placeholder="blur"
+        quality={90}
         sizes="(min-width: 768px) 50vw, 100vw"
         className="-z-10 object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105 motion-reduce:transition-none"
       />

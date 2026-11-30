@@ -28,6 +28,7 @@ export function FeaturedInsightCard({ insight }: { insight: Insight }) {
           alt=""
           fill
           placeholder="blur"
+          quality={90}
           sizes="(min-width: 1024px) 66vw, 100vw"
           className="-z-10 object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105 motion-reduce:transition-none"
         />
@@ -61,6 +62,7 @@ export function PodcastInsightCard({ insight }: { insight: Insight }) {
             alt=""
             fill
             placeholder="blur"
+          quality={90}
             sizes="(min-width: 1024px) 344px, 100vw"
             className="object-cover transition-transform duration-[1200ms] ease-out-expo group-hover:scale-105 motion-reduce:transition-none"
           />
