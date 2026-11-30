@@ -1,6 +1,6 @@
 import CountUp from "@/component/motion/CountUp";
 import Reveal from "@/component/motion/Reveal";
-import TypewriterText from "@/component/motion/TypewriterText";
+import PlayheadReveal from "@/component/motion/PlayheadReveal";
 import { ctaLinks } from "@/config/site";
 import Button from "@/component/ui/Button";
 
@@ -33,7 +33,7 @@ export default function TextBuildSection() {
 
         {/* Text Build Headline */}
         <h1 id="text-build-heading" className="type-hero-headline text-foreground">
-          <TypewriterText
+          <PlayheadReveal
             lines={[
               { text: "Led by Producers." },
               { text: "Built for Planners.", className: "text-primary" },
