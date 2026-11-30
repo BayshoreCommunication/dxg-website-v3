@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import adventhealth from "@/public/assets/clients/adventhealth.png";
-import aes from "@/public/assets/clients/aes.png";
+import aes from "@/public/assets/clients/aes.svg";
 import americanTranslators from "@/public/assets/clients/american-translators-association.png";
 import asds from "@/public/assets/clients/asds.png";
 import aviSpl from "@/public/assets/clients/avi-spl.png";
@@ -14,7 +14,8 @@ import seiu from "@/public/assets/clients/1199seiu.png";
 export type ClientLogo = { name: string; logo: StaticImageData };
 
 // Order matches Figma → Trusted By Section → Logo Track (Client 1–11 Logo).
-// Logos exported from Figma at 2x (320×90) for a 160×45 display box.
+// AES: official vector logo (aes.com). SEEA: official 480px PNG (seealliance.org).
+// The rest: Figma exports (320×90) — swap in official vector files when the client supplies them.
 export const clientLogos: ClientLogo[] = [
   { name: "1199SEIU United Healthcare Workers East", logo: seiu },
   { name: "American Society for Dermatologic Surgery", logo: asds },

@@ -22,14 +22,19 @@ export default function TrustedBySection() {
             key={c.name}
             className="flex h-24 w-52 shrink-0 items-center justify-center rounded-card bg-white px-6"
           >
-            <Image
-              src={c.logo}
-              alt={c.name}
-              unoptimized
-              loading="eager"
-              draggable={false}
-              className="h-auto max-h-12 w-auto max-w-40 object-contain select-none"
-            />
+            {/* Figma: logo max 160×48, contained — every file (SVG or PNG) scales to fit this box */}
+            <div className="relative h-12 w-40">
+              <Image
+                src={c.logo}
+                alt={c.name}
+                fill
+                sizes="160px"
+                unoptimized
+                loading="eager"
+                draggable={false}
+                className="object-contain select-none"
+              />
+            </div>
           </div>
         ))}
       </Marquee>
