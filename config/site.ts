@@ -50,9 +50,10 @@ export const ctaLinks = {
 
 export type SocialKey = "linkedin" | "instagram" | "facebook" | "x";
 
+// Official DXG profiles (from the footer of dxg.agency). Used by the footer and the menu overlay.
 export const socialLinks: { key: SocialKey; label: string; href: string }[] = [
-  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { key: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
-  { key: "x", label: "X", href: "https://x.com/" },
+  { key: "linkedin", label: "DXG on LinkedIn", href: "https://www.linkedin.com/company/dxg-agency" },
+  { key: "instagram", label: "DXG on Instagram", href: "https://www.instagram.com/dxg.agency" },
+  { key: "facebook", label: "DXG on Facebook", href: "https://www.facebook.com/dxgagcy/" },
+  { key: "x", label: "DXG on X", href: "https://x.com/dxgagency" },
 ];
