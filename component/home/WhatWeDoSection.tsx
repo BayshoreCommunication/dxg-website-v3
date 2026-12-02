@@ -3,7 +3,7 @@ import Reveal from "@/component/motion/Reveal";
 import { serviceLinks, type NavLink } from "@/config/site";
 
 // Figma: Homepage Desktop 1440 — V3 → "What We Do Section"
-// Padding 144/128, gap 64. Pillar panels 368×489 (radius 24, padding 40, gap 32), gap 24.
+// Padding 144/128, gap 64. Pillar panels 368 wide (radius 24, padding 40, gap 32), gap 24.
 // Outcome cards: icon-tile fill, primary-border-hover stroke, radius 20, padding 24.
 
 const service = (label: string): NavLink => {
@@ -14,8 +14,6 @@ const service = (label: string): NavLink => {
 
 const pillars = [
   {
-    label: "Pillar one",
-    number: "01",
     title: "Shape",
     description: "Decide what the event needs to say and how it should feel.",
     services: [
@@ -25,8 +23,6 @@ const pillars = [
     ],
   },
   {
-    label: "Pillar two",
-    number: "02",
     title: "Produce",
     description: "Plan it, build it and call the show.",
     services: [
@@ -36,8 +32,6 @@ const pillars = [
     ],
   },
   {
-    label: "Pillar three",
-    number: "03",
     title: "Support",
     description: "Keep speakers, content and your team covered before, during and after.",
     services: [service("Event Videography & Photography"), service("Meeting Planning Support")],
@@ -84,7 +78,7 @@ export default function WhatWeDoSection() {
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {pillars.map((p, i) => (
             <Reveal key={p.title} delay={0.08 * i} className="h-full">
-              <article className="relative isolate flex h-full flex-col gap-8 overflow-hidden rounded-feature border border-border bg-card p-8 lg:min-h-[489px] lg:p-10">
+              <article className="relative isolate flex h-full flex-col gap-8 overflow-hidden rounded-feature border border-border bg-card p-8 lg:p-10">
                 {/* Corner Glow + Top Accent */}
                 <div
                   aria-hidden="true"
@@ -94,14 +88,6 @@ export default function WhatWeDoSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-l from-primary/70 via-primary/20 to-transparent"
                 />
-
-                {/* Pillar Top */}
-                <div className="flex items-start justify-between">
-                  <p className="type-label-caps text-primary">{p.label}</p>
-                  <span aria-hidden="true" className="type-outline-l text-outline">
-                    {p.number}
-                  </span>
-                </div>
 
                 {/* Pillar Copy */}
                 <div className="flex flex-col gap-3">

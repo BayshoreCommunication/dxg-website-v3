@@ -20,7 +20,7 @@ export default function FeaturedWorkSection() {
 
           <Reveal delay={0.1}>
             <Button href="/work" variant="outline" size="sm" arrow>
-              View all case studies
+              View all Event Showcases
             </Button>
           </Reveal>
         </div>
