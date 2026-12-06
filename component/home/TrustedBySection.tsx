@@ -4,12 +4,24 @@ import { clientLogos } from "@/config/clients";
 
 // Figma: Homepage Desktop 1440 — V3 → "Trusted By Section"
 // Logo Tile: white, 208×96, radius 20; logo max 160×48, contained. Track gap 24.
-export default function TrustedBySection() {
+// `showLabel`: interior pages (Capabilities) show the "Trusted by" eyebrow above the slider.
+export default function TrustedBySection({ showLabel = false }: { showLabel?: boolean }) {
   return (
-    <section aria-labelledby="trusted-by-heading" className="bg-background py-4 md:py-6">
-      <h2 id="trusted-by-heading" className="sr-only">
-        Trusted by
-      </h2>
+    <section
+      aria-labelledby="trusted-by-heading"
+      className={`bg-background ${showLabel ? "flex flex-col gap-6 py-4 md:gap-8 md:py-6" : "py-4 md:py-6"}`}
+    >
+      {showLabel ? (
+        <div className="site-container text-center md:text-left">
+          <h2 id="trusted-by-heading" className="type-eyebrow text-primary">
+            Trusted by
+          </h2>
+        </div>
+      ) : (
+        <h2 id="trusted-by-heading" className="sr-only">
+          Trusted by
+        </h2>
+      )}
 
       {/* Logo Slider — edges fade out (Figma "Logo Edge Mask") */}
       <Marquee

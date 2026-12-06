@@ -272,6 +272,22 @@
   font-weight: 600;
 }
 
+/* Interior page hero headline (Capabilities, Work, About) — Figma: SemiBold 96/84, -2px. */
+@utility type-page-hero {
+  font-size: clamp(2.75rem, 1.5rem + 5.6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.021em;
+  font-weight: 600;
+}
+
+/* Capabilities outcome words ("Clarity. Control. Confidence.") — Figma: SemiBold 150/150, -5px. */
+@utility type-outcome-word {
+  font-size: clamp(3.5rem, 1rem + 9.6vw, 9.375rem);
+  line-height: 1;
+  letter-spacing: -0.033em;
+  font-weight: 600;
+}
+
 /* Outlined numerals — Figma: no fill, 1.5px stroke in color/number-outline. */
 @utility text-outline {
   color: transparent;

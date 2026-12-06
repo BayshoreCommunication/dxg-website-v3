@@ -14,6 +14,8 @@ type PlayheadRevealProps = {
   linePause?: number;
   /** seconds before the reveal starts (once in view) */
   startDelay?: number;
+  /** external trigger (e.g. several reveals chained by a parent); defaults to own in-view */
+  trigger?: boolean;
   className?: string;
 };
 
@@ -34,6 +36,7 @@ export default function PlayheadReveal({
   step = 0.045,
   linePause = 0.35,
   startDelay = 0.25,
+  trigger,
   className = "",
 }: PlayheadRevealProps) {
   const rootRef = useRef<HTMLSpanElement>(null);
@@ -109,7 +112,7 @@ export default function PlayheadReveal({
     return () => ro.disconnect();
   }, [lines, delays, step, reduceMotion]);
 
-  const play = inView && !reduceMotion;
+  const play = (trigger ?? inView) && !reduceMotion;
 
   return (
     <span ref={rootRef} className={`block ${className}`}>
