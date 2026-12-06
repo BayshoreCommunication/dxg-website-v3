@@ -23,7 +23,7 @@ export default function OutcomesSection() {
   const inView = useInView(listRef, { once: true, amount: 0.35 });
 
   return (
-    <section aria-labelledby="outcomes-heading" className="bg-background py-12 md:py-16 lg:py-20">
+    <section aria-labelledby="outcomes-heading" className="bg-background pt-6 pb-12 md:pt-8 md:pb-16 lg:pt-10 lg:pb-20">
       <div className="site-container flex flex-col gap-8 md:gap-10 lg:gap-12">
         {/* Outcomes Header */}
         <Reveal className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">

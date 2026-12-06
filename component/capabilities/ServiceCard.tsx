@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ServiceIcon from "@/component/capabilities/ServiceIcon";
 import type { Service } from "@/config/capabilities";
+import { ctaLinks } from "@/config/site";
 
 const cardShape = "group relative isolate flex aspect-[368/334] flex-col overflow-hidden rounded-card p-6 lg:p-8";
 
@@ -59,6 +60,25 @@ export default function ServiceCard({ service }: { service: Service }) {
 
       {/* the pillar is the column heading now, so the card shows only the service */}
       <h4 className="mt-auto max-w-[16ch] type-process-title text-foreground">{service.label}</h4>
+    </Link>
+  );
+}
+
+// Figma "Not sure which you need?" card: primary fill, same shape as a service card.
+// Sits in the empty slot after the two Support services.
+export function ServiceHelpCard() {
+  return (
+    <Link
+      href={ctaLinks.producer}
+      className={`${cardShape} bg-primary text-primary-foreground transition-colors duration-300 hover:bg-primary-hover`}
+    >
+      <div className="flex items-start justify-between">
+        <span className="flex size-11 items-center justify-center rounded-xl bg-primary-foreground/10">
+          <ServiceIcon name="message" />
+        </span>
+        <ArrowUpRight className="size-5" />
+      </div>
+      <p className="mt-auto max-w-[16ch] type-process-title">Not sure which you need? Let&apos;s have a conversation.</p>
     </Link>
   );
 }

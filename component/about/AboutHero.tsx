@@ -23,18 +23,19 @@ export default function AboutHero() {
         placeholder="blur"
         quality={90}
         sizes="100vw"
-        className="-z-20 object-cover object-[70%_center]"
+        className="-z-20 object-cover"
       />
-      {/* Figma: black wash from the left. Dark only behind the copy; the right half of the
-          photo stays clear (client update — no haze over the image). */}
+      {/* Figma "Rectangle 2": solid black behind the copy (to 25%), fading out by 58%.
+          Figma fades black into transparent white, which leaves the soft light haze the
+          client asked to keep; the middle stops reproduce it. Mobile centres the copy, so it gets a flat wash. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.85)_30%,rgb(0_0_0/0.45)_45%,transparent_62%)]"
+        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_25%,rgb(85_85_85/0.667)_36%,rgb(170_170_170/0.333)_47%,rgb(255_255_255/0)_58%)]"
       />
-      {/* navbar legibility on top + fade into the page at the very bottom */}
+      {/* Figma "Gradient": fade into the page over the bottom third */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(8_13_18/0.5),transparent_18%,transparent_85%,var(--color-background))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_66%,var(--color-background))]"
       />
 
       <div className="site-container flex flex-col items-center gap-6 text-center md:items-start md:text-left">
