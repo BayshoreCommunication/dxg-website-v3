@@ -16,7 +16,7 @@ type LogoProps = {
  */
 export default function Logo({ onClick, className = "" }: LogoProps) {
   return (
-    <Link href="/" onClick={onClick} aria-label={`${siteName} — home`} className={`inline-flex shrink-0 ${className}`}>
+    <Link href="/" onClick={onClick} aria-label={`${siteName} home`} className={`inline-flex shrink-0 ${className}`}>
       <Image
         src={logo}
         alt={siteName}

@@ -20,7 +20,7 @@ export default function CaseStudyTile({ study, variant }: CaseStudyTileProps) {
     >
       <Image
         src={study.image}
-        alt={`${study.title} — event production by DXG`}
+        alt={`${study.title}, event production by DXG`}
         fill
         placeholder="blur"
         quality={90}

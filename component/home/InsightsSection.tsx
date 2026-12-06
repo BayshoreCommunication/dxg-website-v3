@@ -38,7 +38,7 @@ export default function InsightsSection() {
         {/* Insights Header */}
         <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-end md:justify-between md:text-left">
           <Reveal className="flex flex-col items-center gap-6 md:items-start">
-            <p className="type-eyebrow text-primary">Insights — Blog &amp; Podcast</p>
+            <p className="type-eyebrow text-primary">Insights: Blog &amp; Podcast</p>
             <h2 id="insights-heading" className="type-section-h2 text-foreground">
               Practical insights for meeting
               <br className="hidden lg:block" /> <span className="text-primary">planners.</span>

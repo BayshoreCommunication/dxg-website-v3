@@ -13,13 +13,13 @@ const josefinSans = Josefin_Sans({
 });
 
 const description =
-  "Audiovisual production for conferences, general sessions and hybrid events nationwide — led by producers, built for planners.";
+  "Audiovisual production for conferences, general sessions and hybrid events nationwide, led by producers, built for planners.";
 
 export const metadata: Metadata = {
   // Used to build absolute URLs (Open Graph image etc). Override per environment.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://dxg-website-v3.vercel.app"),
   title: {
-    default: "DXG — Digital Xperience Group | Event Production & AV",
+    default: "Digital Xperience Group (DXG) | Event Production & AV",
     template: "%s | DXG",
   },
   description,
@@ -30,12 +30,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Digital Xperience Group",
-    title: "DXG — Led by Producers. Built for Planners.",
+    title: "DXG | Led by Producers. Built for Planners.",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "DXG — Led by Producers. Built for Planners.",
+    title: "DXG | Led by Producers. Built for Planners.",
     description,
   },
 };

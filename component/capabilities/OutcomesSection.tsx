@@ -33,7 +33,7 @@ export default function OutcomesSection() {
             <br />
             <span className="text-primary">From Working With DXG</span>
           </h2>
-          <p className="max-w-[560px] type-body-l text-muted-foreground">
+          <p className="max-w-[580px] type-body-xl text-muted-foreground">
             We run the production side of your event alongside your team, from first call to final session.
           </p>
         </Reveal>
@@ -54,8 +54,8 @@ export default function OutcomesSection() {
                   startDelay={startDelays[i]}
                   className="type-outcome-word"
                 />
-                <Reveal delay={startDelays[i] + 0.2} y={12} className="max-w-[360px] lg:w-[300px] lg:shrink-0 lg:pb-4">
-                  <p className="type-body-m text-muted-foreground">{o.copy}</p>
+                <Reveal delay={startDelays[i] + 0.2} y={12} className="max-w-[400px] lg:w-[340px] lg:shrink-0 lg:pb-4">
+                  <p className="type-body-l text-muted-foreground">{o.copy}</p>
                 </Reveal>
               </li>
             );

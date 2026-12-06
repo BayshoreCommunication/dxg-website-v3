@@ -1,9 +1,26 @@
-import React from 'react'
+import type { Metadata } from "next";
+import AboutHero from "@/component/about/AboutHero";
+import LeadershipSection from "@/component/about/LeadershipSection";
+import ShowUpSection from "@/component/about/ShowUpSection";
+import StrategyCtaSection from "@/component/shared/StrategyCtaSection";
 
-const page = () => {
+const description =
+  "DXG is an audiovisual production agency led by producers. One producer from first call to final session, pricing you understand, and a leadership team that works as an extension of yours.";
+
+export const metadata: Metadata = {
+  title: "About",
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: { title: "About | DXG", description, url: "/about" },
+};
+
+export default function AboutPage() {
   return (
-    <div>page</div>
-  )
+    <>
+      <AboutHero />
+      <ShowUpSection />
+      <LeadershipSection />
+      <StrategyCtaSection />
+    </>
+  );
 }
-
-export default page

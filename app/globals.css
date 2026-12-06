@@ -160,6 +160,13 @@
   letter-spacing: 0;
   font-weight: 500;
 }
+/* One step above Body L, for pages where the client asked for larger copy */
+@utility type-body-xl {
+  font-size: clamp(1.125rem, 1.0786rem + 0.1905vw, 1.25rem);
+  line-height: 1.6;
+  letter-spacing: 0;
+  font-weight: 500;
+}
 @utility type-banner-body {
   font-size: 1.125rem;
   line-height: 1.5556;

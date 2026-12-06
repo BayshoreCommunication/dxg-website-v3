@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import ServiceIcon from "@/component/capabilities/ServiceIcon";
 import type { Service } from "@/config/capabilities";
-import { ctaLinks } from "@/config/site";
 
 const cardShape = "group relative isolate flex aspect-[368/334] flex-col overflow-hidden rounded-card p-6 lg:p-8";
 
@@ -26,7 +25,7 @@ function ArrowUpRight({ className = "" }: { className?: string }) {
 
 // Figma component "Service Card": 368×334, radius 20, padding 32.
 // Photo fill + bottom gradient, 44px icon tile (primary 8% fill, white 10% stroke, radius 12),
-// pillar eyebrow + Card Title L at the bottom.
+// Card Title L at the bottom.
 export default function ServiceCard({ service }: { service: Service }) {
   return (
     <Link href={service.href} className={`${cardShape} border border-border bg-card`}>
@@ -58,28 +57,8 @@ export default function ServiceCard({ service }: { service: Service }) {
         </span>
       </div>
 
-      <div className="mt-auto flex flex-col gap-2">
-        <p className="type-eyebrow text-primary">{service.pillar}</p>
-        <h3 className="max-w-[16ch] type-card-title-l text-foreground">{service.label}</h3>
-      </div>
-    </Link>
-  );
-}
-
-// Figma: 9th grid cell — cyan card, chat icon tile, ↗ arrow, "Not sure which you need?" prompt.
-export function ServiceHelpCard() {
-  return (
-    <Link
-      href={ctaLinks.contact}
-      className={`${cardShape} bg-primary text-primary-foreground transition-colors duration-300 hover:bg-primary-hover`}
-    >
-      <div className="flex items-start justify-between">
-        <span className="flex size-11 items-center justify-center rounded-xl bg-primary-foreground/10">
-          <ServiceIcon name="message" />
-        </span>
-        <ArrowUpRight className="size-5" />
-      </div>
-      <p className="mt-auto max-w-[16ch] type-card-title-l">Not sure which you need? Let&apos;s have a conversation.</p>
+      {/* the pillar is the column heading now, so the card shows only the service */}
+      <h4 className="mt-auto max-w-[16ch] type-process-title text-foreground">{service.label}</h4>
     </Link>
   );
 }

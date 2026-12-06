@@ -12,7 +12,7 @@ export default function CapabilitiesHero() {
     <section
       aria-labelledby="capabilities-heading"
       data-hero
-      className="relative isolate -mt-20 flex min-h-[600px] items-center overflow-hidden bg-background pt-32 pb-16 md:-mt-24 md:min-h-[680px] md:pt-40 md:pb-20 lg:min-h-[781px]"
+      className="relative isolate -mt-20 flex min-h-[560px] items-center overflow-hidden bg-background pt-32 pb-8 md:-mt-24 md:min-h-[620px] md:pt-40 md:pb-10 lg:min-h-[700px]"
     >
       <Image
         src={heroImage}
@@ -62,8 +62,8 @@ export default function CapabilitiesHero() {
           </h1>
         </Reveal>
 
-        <Reveal delay={0.12} className="max-w-[540px]">
-          <p className="type-body-l text-muted-foreground">
+        <Reveal delay={0.12} className="max-w-[560px]">
+          <p className="type-body-xl text-muted-foreground">
             We shape, produce and support your event, so you have clarity, control and confidence.
           </p>
         </Reveal>

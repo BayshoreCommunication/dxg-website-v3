@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CapabilitiesHero from "@/component/capabilities/CapabilitiesHero";
 import OutcomesSection from "@/component/capabilities/OutcomesSection";
 import ServicesSection from "@/component/capabilities/ServicesSection";
-import StrategyCtaSection from "@/component/capabilities/StrategyCtaSection";
+import StrategyCtaSection from "@/component/shared/StrategyCtaSection";
 import TrustedBySection from "@/component/home/TrustedBySection";
 
 const description =
