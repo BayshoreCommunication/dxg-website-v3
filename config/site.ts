@@ -10,6 +10,9 @@ export const siteName = "Digital Xperience Group";
 export const allowIndexing = process.env.SITE_INDEXING === "true";
 export const siteShortName = "DXG";
 
+/** Absolute site origin, used for metadata, share links and structured data. Override per environment. */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dxg-website-v3.vercel.app";
+
 export const navLinks: NavLink[] = [
   { label: "Capabilities", href: "/capabilities" },
   { label: "Work", href: "/work" },

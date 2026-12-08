@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Josefin_Sans } from "next/font/google";
 import MotionProvider from "@/component/motion/MotionProvider";
-import { allowIndexing } from "@/config/site";
+import { allowIndexing, siteUrl } from "@/config/site";
 import "./globals.css";
 
 // Brand typeface (Figma "DXG Live" styles use Medium 500 + SemiBold 600).
@@ -17,7 +17,7 @@ const description =
 
 export const metadata: Metadata = {
   // Used to build absolute URLs (Open Graph image etc). Override per environment.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://dxg-website-v3.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Digital Xperience Group (DXG) | Event Production & AV",
     template: "%s | DXG",

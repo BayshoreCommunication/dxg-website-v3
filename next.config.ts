@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     qualities: [75, 90],
     // AVIF first (better quality per byte), WebP fallback.
     formats: ["image/avif", "image/webp"],
+    // Insight (blog) covers that the CMS hosts on Cloudinary.
+    remotePatterns: [new URL("https://res.cloudinary.com/dmjgvdacq/image/upload/**")],
   },
   turbopack: {
     rules: {

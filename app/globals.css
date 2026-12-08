@@ -317,6 +317,110 @@
   font-weight: 600;
 }
 
+/* ── Insight article body ───────────────────────────────────────
+   Styles the CMS HTML (after lib/insights/html.ts strips its inline styles) with the
+   site's own type scale: Body XL copy, Card/Process titles for H3/H4, cyan links and markers. */
+@layer components {
+  .insight-prose {
+    @apply type-body-xl text-muted-foreground;
+
+    & > :first-child {
+      margin-top: 0;
+    }
+    & p,
+    & ul,
+    & ol,
+    & blockquote,
+    & figure,
+    & table,
+    & hr {
+      margin-top: 1.25em;
+    }
+    & h2 {
+      @apply mt-14 type-pillar-title text-foreground;
+      scroll-margin-top: 7rem;
+    }
+    & h3 {
+      @apply mt-10 type-process-title text-foreground;
+      scroll-margin-top: 7rem;
+    }
+    & h4 {
+      @apply mt-8 type-card-title-l text-foreground;
+    }
+    & :is(h2, h3, h4) + :is(p, ul, ol) {
+      margin-top: 1rem;
+    }
+    & strong,
+    & b {
+      @apply font-semibold text-foreground;
+    }
+    /* Bold text inside a link keeps the link colour */
+    & a :is(strong, b) {
+      color: inherit;
+    }
+    & :is(h2, h3, h4) :is(strong, b) {
+      font-weight: inherit;
+    }
+    & a {
+      @apply text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-hover hover:decoration-primary;
+    }
+    & ul,
+    & ol {
+      @apply flex flex-col gap-3 pl-6;
+    }
+    & ul {
+      list-style: none;
+    }
+    & ul > li {
+      position: relative;
+    }
+    & ul > li::before {
+      content: "";
+      @apply absolute top-[0.7em] -left-5 size-1.5 rounded-full bg-primary;
+    }
+    & ol {
+      list-style: decimal;
+    }
+    & ol > li::marker {
+      @apply font-semibold text-primary;
+    }
+    & li > :is(p, ul, ol) {
+      margin-top: 0;
+    }
+    & li > :is(ul, ol) {
+      margin-top: 0.75rem;
+    }
+    & img {
+      @apply my-10 h-auto w-full rounded-card border border-border bg-surface;
+    }
+    & blockquote {
+      @apply border-l-2 border-primary pl-6 type-pull-quote text-foreground;
+    }
+    & hr {
+      @apply my-12 border-border;
+    }
+    & table {
+      @apply w-full border-collapse type-body-s;
+    }
+    & :is(th, td) {
+      @apply border border-border px-4 py-3 text-left align-top;
+    }
+    & th {
+      @apply bg-surface font-semibold text-foreground;
+    }
+  }
+}
+
+/* The site container is 1440px from 1920px up, so the article column gets wider:
+   one text size up keeps lines at a comfortable length. */
+@layer components {
+  @media (width >= 1920px) {
+    .insight-prose {
+      font-size: 1.375rem;
+    }
+  }
+}
+
 /* ── Base ───────────────────────────────────────────────────── */
 @layer base {
   :root {
