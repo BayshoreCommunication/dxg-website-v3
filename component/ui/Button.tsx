@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 type Variant = "primary" | "outline";
-type Size = "xs" | "sm" | "md" | "lg";
+type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
 type CommonProps = {
   variant?: Variant;
@@ -43,6 +43,8 @@ const sizes: Record<Size, string> = {
   sm: "h-10 px-8 type-button-s",
   md: "h-12 px-6 type-button-s",
   lg: "h-14 px-7 type-button-l",
+  /** headline CTA (strategy banner): taller, wider, larger label */
+  xl: "h-16 px-10 type-button-l text-lg md:h-[72px] md:px-12 md:text-xl",
 };
 
 const ease = "duration-500 ease-out-expo motion-reduce:transition-none";

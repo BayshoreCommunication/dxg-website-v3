@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/component/motion/Reveal";
-import { serviceLinks, type NavLink } from "@/config/site";
+import { serviceLinks, servicePagesLive, type NavLink } from "@/config/site";
 
 // Figma: Homepage Desktop 1440 — V3 → "What We Do Section"
 // Padding 144/128, gap 64. Pillar panels 368 wide (radius 24, padding 40, gap 32), gap 24.
@@ -99,6 +99,9 @@ export default function WhatWeDoSection() {
                 <ul className="divide-y divide-border border-y border-border">
                   {p.services.map((s) => (
                     <li key={s.href}>
+                      {!servicePagesLive ? (
+                        <span className="block px-1 py-5 type-body-l text-foreground">{s.label}</span>
+                      ) : (
                       <Link
                         href={s.href}
                         className="group flex items-center justify-between gap-4 px-1 py-5 type-body-l text-foreground transition-colors hover:text-primary"
@@ -111,6 +114,7 @@ export default function WhatWeDoSection() {
                           →
                         </span>
                       </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

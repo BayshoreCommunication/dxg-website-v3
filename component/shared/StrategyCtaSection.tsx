@@ -21,29 +21,11 @@ const options = [
   },
 ];
 
-/** Outlined headset — Figma banner decor */
-function HeadsetDecor() {
-  return (
-    <svg
-      viewBox="0 0 120 120"
-      aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 -right-6 -z-10 size-[260px] -translate-y-1/2 text-white/[0.07] md:right-6"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-    >
-      <path d="M22 66V58a38 38 0 0176 0v8" />
-      <rect x="16" y="62" width="18" height="30" rx="7" />
-      <rect x="86" y="62" width="18" height="30" rx="7" />
-      <path d="M95 92v4a14 14 0 01-14 14H66" />
-      <rect x="50" y="104" width="16" height="10" rx="5" />
-    </svg>
-  );
-}
-
 // Figma component "Strategy CTA Section" (Capabilities, Work, About): padding 144/128, gap 64.
-// "Let's Talk About Your Event" header + 3 option cards, then the "This isn't a sales call" banner.
+// "Let's Talk About Your Event" header + 3 option cards, then the centred banner.
+// Client update: the "Tell us what your next event needs…" line moved from the header into the
+// banner, the headset decor and the "No pressure. No pitch deck." caption were removed, and the
+// button is larger and centred.
 export default function StrategyCtaSection() {
   return (
     <section
@@ -58,22 +40,14 @@ export default function StrategyCtaSection() {
 
       <div className="site-container flex flex-col gap-8 md:gap-10 lg:gap-12">
         {/* Header */}
-        <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left lg:flex-row lg:items-end lg:justify-between">
-          <Reveal className="flex flex-col items-center gap-6 md:items-start">
-            <p className="type-eyebrow text-primary">Start here</p>
-            <h2 id="strategy-cta-heading" className="type-section-h2 text-foreground">
-              Let&apos;s Talk About
-              <br />
-              <span className="text-primary">Your Event</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1} className="max-w-[420px]">
-            <p className="type-body-l text-muted-foreground">
-              Tell us what your next event needs to accomplish, and we&apos;ll show you how we&apos;d plan and produce
-              it.
-            </p>
-          </Reveal>
-        </div>
+        <Reveal className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+          <p className="type-eyebrow text-primary">Start here</p>
+          <h2 id="strategy-cta-heading" className="type-section-h2 text-foreground">
+            Let&apos;s Talk About
+            <br />
+            <span className="text-primary">Your Event</span>
+          </h2>
+        </Reveal>
 
         {/* Option Cards */}
         <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
@@ -102,19 +76,14 @@ export default function StrategyCtaSection() {
 
         {/* Strategy Banner */}
         <Reveal>
-          <div className="relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-feature border border-primary/40 bg-card bg-[linear-gradient(100deg,transparent_25%,rgb(0_131_213/0.35))] px-6 py-10 text-center sm:px-10 md:flex-row md:justify-between md:px-12 md:py-14 md:text-left lg:px-16">
-            <HeadsetDecor />
-            <p className="max-w-[440px] type-pull-quote text-foreground">
-              This isn&apos;t a sales call. It&apos;s a working session about your next event.
+          <div className="relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-feature border border-primary/40 bg-card bg-[radial-gradient(ellipse_70%_120%_at_50%_120%,rgb(0_131_213/0.35),transparent_70%)] px-6 py-12 text-center sm:px-10 md:gap-10 md:px-12 md:py-16 lg:px-16 lg:py-20">
+            <p className="max-w-[760px] type-pull-quote text-foreground md:text-[2rem] md:leading-[1.25]">
+              Tell us what your next event needs to accomplish, and we&apos;ll show you how we&apos;d plan and
+              produce it.
             </p>
-            <div className="flex flex-col items-center gap-3 md:items-start">
-              <Button href={ctaLinks.producer} variant="primary" size="lg" arrow className="px-8">
-                Let&apos;s Have a Conversation
-              </Button>
-              <p className="max-w-[260px] type-caption text-muted-foreground">
-                No pressure. No pitch deck. Just a conversation about your event.
-              </p>
-            </div>
+            <Button href={ctaLinks.producer} variant="primary" size="xl" arrow>
+              Let&apos;s Have a Conversation
+            </Button>
           </div>
         </Reveal>
       </div>

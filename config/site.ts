@@ -17,9 +17,16 @@ export const navLinks: NavLink[] = [
   { label: "Capabilities", href: "/capabilities" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Insights", href: "/insight" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
+
+/**
+ * The individual service pages are not built yet. While this is false, service names render
+ * without links or arrows (client: nobody should click through to a missing page), and the
+ * footer points them at /capabilities. Flip to true once /capabilities/[service] exists.
+ */
+export const servicePagesLive = false;
 
 export const serviceLinks: NavLink[] = [
   { label: "Event Production Management", href: "/capabilities/event-production-management" },

@@ -5,7 +5,7 @@ import InsightsGridSkeleton from "@/component/insights/InsightsGridSkeleton";
 import InsightsHero from "@/component/insights/InsightsHero";
 import InsightsSection from "@/component/insights/InsightsSection";
 import StrategyCtaSection from "@/component/shared/StrategyCtaSection";
-import { getInsightsPage } from "@/lib/insights";
+import { getInsightCategoryCounts, getInsightsPage } from "@/lib/insights";
 
 // Pages 2…N of the API's pagination. Page numbers added after the build render on first visit.
 export async function generateStaticParams() {
@@ -16,9 +16,9 @@ export async function generateStaticParams() {
 
 const parsePage = (raw: string) => (/^\d{1,4}$/.test(raw) ? Number(raw) : NaN);
 
-export async function generateMetadata({ params }: PageProps<"/insight/page/[page]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/insights/page/[page]">): Promise<Metadata> {
   const n = parsePage((await params).page);
-  const path = `/insight/page/${n}`;
+  const path = `/insights/page/${n}`;
   return {
     title: `Insights: Page ${n}`,
     description: `Practical insights for meeting planners from the DXG team. Page ${n} of the article archive.`,
@@ -27,15 +27,15 @@ export async function generateMetadata({ params }: PageProps<"/insight/page/[pag
   };
 }
 
-async function ArchivePage({ params }: Pick<PageProps<"/insight/page/[page]">, "params">) {
+async function ArchivePage({ params }: Pick<PageProps<"/insights/page/[page]">, "params">) {
   const n = parsePage((await params).page);
-  if (n === 1) permanentRedirect("/insight");
+  if (n === 1) permanentRedirect("/insights");
   if (!(n > 1)) notFound();
 
-  const page = await getInsightsPage(n);
+  const [page, categories] = await Promise.all([getInsightsPage(n), getInsightCategoryCounts()]);
   if (n > page.totalPages || page.items.length === 0) notFound();
 
-  return <InsightsSection page={page} />;
+  return <InsightsSection page={page} categories={categories} allCount={page.total} />;
 }
 
 async function Hero() {
@@ -45,7 +45,7 @@ async function Hero() {
 
 // The hero is the same on every page, so it stays in the static shell; the page's
 // articles (which depend on the URL) stream in behind a card skeleton.
-export default function InsightsArchivePage({ params }: PageProps<"/insight/page/[page]">) {
+export default function InsightsArchivePage({ params }: PageProps<"/insights/page/[page]">) {
   return (
     <>
       <Hero />

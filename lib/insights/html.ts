@@ -90,7 +90,7 @@ export function renderArticleHtml(raw: string, knownSlugs: ReadonlySet<string> =
         let href = a.href ? safeHref(a.href) : null;
         if (!href) return "<a>";
         const old = href.match(OLD_POST_URL);
-        if (old && knownSlugs.has(old[1].toLowerCase())) href = `/insight/${old[1].toLowerCase()}`;
+        if (old && knownSlugs.has(old[1].toLowerCase())) href = `/insights/${old[1].toLowerCase()}`;
         const external = /^https?:/i.test(href);
         return external
           ? `<a href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">`

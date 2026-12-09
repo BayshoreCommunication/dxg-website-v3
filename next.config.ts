@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
     // Insight (blog) covers that the CMS hosts on Cloudinary.
     remotePatterns: [new URL("https://res.cloudinary.com/dmjgvdacq/image/upload/**")],
   },
+  // The blog used to live at /insight; it is /insights now to match the "Insights" nav item.
+  async redirects() {
+    return [
+      { source: "/insight", destination: "/insights", permanent: true },
+      { source: "/insight/:path*", destination: "/insights/:path*", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

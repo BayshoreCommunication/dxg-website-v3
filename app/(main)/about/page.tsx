@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AboutHero from "@/component/about/AboutHero";
 import LeadershipSection from "@/component/about/LeadershipSection";
-import ShowUpSection from "@/component/about/ShowUpSection";
+import TeamExperienceSection from "@/component/about/TeamExperienceSection";
 import StrategyCtaSection from "@/component/shared/StrategyCtaSection";
 
 const description =
@@ -18,7 +18,7 @@ export default function AboutPage() {
   return (
     <>
       <AboutHero />
-      <ShowUpSection />
+      <TeamExperienceSection />
       <LeadershipSection />
       <StrategyCtaSection />
     </>

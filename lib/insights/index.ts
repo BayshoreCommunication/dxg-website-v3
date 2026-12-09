@@ -1,6 +1,14 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { categorize } from "@/lib/insights/categories";
 import { htmlToText, renderArticleHtml } from "@/lib/insights/html";
-import type { Insight, InsightCover, InsightPage, InsightSummary } from "@/lib/insights/shared";
+import {
+  INSIGHT_CATEGORIES,
+  type Insight,
+  type InsightCategoryId,
+  type InsightCover,
+  type InsightPage,
+  type InsightSummary,
+} from "@/lib/insights/shared";
 
 export * from "@/lib/insights/shared";
 
@@ -24,7 +32,6 @@ type ApiPost = {
   slug: string;
   body?: string;
   metaDescription?: string;
-  category?: string[];
   featuredImage?: ApiImage;
   published?: boolean;
   createdAt: string;
@@ -36,31 +43,14 @@ type ApiList = {
   pagination: { currentPage: number; totalPages: number; totalBlogs: number; limit: number };
 };
 
-// CMS category names → the labels shown on the site. "test" and one-off typos are hidden.
-const CATEGORY_LABELS: Record<string, string> = {
-  "event management": "Event Management",
-  "event plan": "Event Planning",
-  "audio-visual consultants": "Audiovisual",
-  "av companies": "Audiovisual",
-  "changing vendors": "Vendors",
-};
-
-const categoryOf = (post: ApiPost) => {
-  for (const c of post.category ?? []) {
-    const label = CATEGORY_LABELS[c.trim().toLowerCase()];
-    if (label) return label;
-  }
-  return null;
-};
-
 const WORDS_PER_MINUTE = 225;
 
-/** Covers stored inline as base64 are served by /insight/[slug]/cover so pages stay light. */
+/** Covers stored inline as base64 are served by /insights/[slug]/cover so pages stay light. */
 const coverOf = (post: ApiPost): InsightCover | null => {
   const url = post.featuredImage?.image?.url;
   if (!url) return null;
   const alt = (post.featuredImage?.altText || post.title).replace(/_/g, ":").trim();
-  if (url.startsWith("data:image/")) return { src: `/insight/${post.slug}/cover`, alt };
+  if (url.startsWith("data:image/")) return { src: `/insights/${post.slug}/cover`, alt };
   if (url.startsWith("https://")) return { src: url, alt };
   return null;
 };
@@ -77,7 +67,7 @@ function toSummary(post: ApiPost, bodyText = htmlToText(post.body ?? "")): Insig
     slug: post.slug,
     title: post.title.trim(),
     excerpt: clip(post.metaDescription?.trim() || bodyText, 200),
-    category: categoryOf(post),
+    ...categorize(post.slug, post.title.trim()),
     date: post.createdAt,
     readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
     cover: coverOf(post),
@@ -152,6 +142,32 @@ const sizeOf = (page: number) => (page <= 1 ? FIRST_PAGE_SIZE : PAGE_SIZE_AFTER_
 const pageCount = (total: number) =>
   total <= 0 ? 0 : total <= FIRST_PAGE_SIZE ? 1 : 1 + Math.ceil((total - FIRST_PAGE_SIZE) / PAGE_SIZE_AFTER_FIRST);
 
+/** Page `page` of a list that is already loaded (a category), with the same 10 / 9 split. */
+function slicePage(list: InsightSummary[], page: number): InsightPage {
+  const offset = offsetOf(page);
+  return {
+    items: list.slice(offset, offset + sizeOf(page)),
+    currentPage: page,
+    totalPages: pageCount(list.length),
+    total: list.length,
+    from: offset + 1,
+  };
+}
+
+/** One page of a category's posts, newest first. The API can't filter, so this reads the full list. */
+export async function getInsightsCategoryPage(category: InsightCategoryId, page: number): Promise<InsightPage> {
+  return slicePage(
+    (await getInsights()).filter((p) => p.categoryId === category),
+    page,
+  );
+}
+
+/** Number of posts in each category, in INSIGHT_CATEGORIES order (empty categories included). */
+export async function getInsightCategoryCounts(): Promise<{ id: InsightCategoryId; label: string; count: number }[]> {
+  const all = await getInsights();
+  return INSIGHT_CATEGORIES.map((c) => ({ ...c, count: all.filter((p) => p.categoryId === c.id).length }));
+}
+
 /**
  * One page of posts, read through the API's own pagination (`?page=&limit=`).
  * The API has no offset parameter, so a page whose range doesn't line up with the API's pages
@@ -215,7 +231,7 @@ export async function getInsight(slug: string): Promise<Insight | null> {
   };
 }
 
-/** The base64 cover of a post, decoded, for the /insight/[slug]/cover route. */
+/** The base64 cover of a post, decoded, for the /insights/[slug]/cover route. */
 export async function getInsightCover(slug: string): Promise<{ type: string; bytes: Uint8Array } | null> {
   "use cache";
   cacheLife("days");

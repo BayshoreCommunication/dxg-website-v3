@@ -17,7 +17,7 @@ export default function RelatedInsights({ insights }: { insights: InsightSummary
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <Button href="/insight" variant="outline" size="sm" arrow>
+            <Button href="/insights" variant="outline" size="sm" arrow>
               All articles
             </Button>
           </Reveal>

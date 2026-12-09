@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { InsightMeta } from "@/component/insights/InsightCard";
 import Reveal from "@/component/motion/Reveal";
-import type { Insight } from "@/lib/insights/shared";
+import { insightCategoryPath, type Insight } from "@/lib/insights/shared";
 
 // Article hero in the same language as the About / Capabilities heroes: the post's featured image
 // fills the hero, darkened from the left so the copy reads, then fades into the page.
@@ -53,7 +53,7 @@ export default function ArticleHero({ insight }: { insight: Insight }) {
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/insight" className="transition-colors hover:text-foreground">
+                <Link href="/insights" className="transition-colors hover:text-foreground">
                   Insights
                 </Link>
               </li>
@@ -68,7 +68,12 @@ export default function ArticleHero({ insight }: { insight: Insight }) {
         </Reveal>
 
         <Reveal delay={0.05} y={12} className="flex flex-col items-center gap-6 md:items-start">
-          <p className="type-eyebrow text-primary">{insight.category ?? "Blog"}</p>
+          <Link
+            href={`${insightCategoryPath(insight.categoryId)}#articles`}
+            className="type-eyebrow text-primary transition-colors hover:text-primary-hover"
+          >
+            {insight.category}
+          </Link>
           <h1 id="article-heading" className="max-w-[880px] type-display-h1 text-balance text-foreground">
             {insight.title}
           </h1>

@@ -281,7 +281,7 @@ export default function ContactForm({ topic: initialTopic = "producer" }: { topi
 
             <div className="flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p aria-live="polite" className={`type-body-s ${state.status === "error" ? "text-destructive" : "text-muted-foreground"}`}>
-                {state.status === "error" ? state.message : "No pressure. No pitch deck."}
+                {state.status === "error" ? state.message : null}
               </p>
               <Button type="submit" disabled={pending} variant="primary" size="lg" arrow className="w-full px-8 sm:w-auto">
                 {pending ? "Sending…" : "Send Message"}

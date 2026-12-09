@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "@/component/insights/InsightCard";
 
-/** Page 1 lives at /insight; the rest at /insight/page/N. `#articles` lands on the grid, not the hero. */
-export const insightsPageHref = (page: number) => `${page <= 1 ? "/insight" : `/insight/page/${page}`}#articles`;
+/**
+ * Page 1 lives at the listing's base path (/insights or /insights/category/{id}); the rest at
+ * {base}/page/N. `#articles` lands on the grid, not the hero.
+ */
+export const insightsPageHref = (page: number, base = "/insights") =>
+  `${page <= 1 ? base : `${base}/page/${page}`}#articles`;
 
 /** 1 … 4 5 6 … 12: first, last, and the pages either side of the current one. */
 function pageList(current: number, total: number): (number | "gap")[] {
@@ -19,7 +23,17 @@ const pill =
   "inline-flex h-11 min-w-11 items-center justify-center rounded-full border type-button-s tabular-nums transition-colors duration-300";
 const idle = "border-chip-border text-foreground hover:border-primary hover:text-primary";
 
-function StepLink({ page, disabled, dir }: { page: number; disabled: boolean; dir: "prev" | "next" }) {
+function StepLink({
+  page,
+  disabled,
+  dir,
+  base,
+}: {
+  page: number;
+  disabled: boolean;
+  dir: "prev" | "next";
+  base: string;
+}) {
   const label = dir === "prev" ? "Previous" : "Next";
   const content = (
     <>
@@ -35,19 +49,28 @@ function StepLink({ page, disabled, dir }: { page: number; disabled: boolean; di
       {content}
     </span>
   ) : (
-    <Link href={insightsPageHref(page)} rel={dir} aria-label={`${label} page`} className={`${cls} ${idle}`}>
+    <Link href={insightsPageHref(page, base)} rel={dir} aria-label={`${label} page`} className={`${cls} ${idle}`}>
       {content}
     </Link>
   );
 }
 
 // Numbered pagination that mirrors the API's own pages (pill buttons, like the Work filter chips).
-export default function InsightsPagination({ current, total }: { current: number; total: number }) {
+export default function InsightsPagination({
+  current,
+  total,
+  base = "/insights",
+}: {
+  current: number;
+  total: number;
+  /** listing path for page 1: /insights or /insights/category/{id} */
+  base?: string;
+}) {
   if (total <= 1) return null;
 
   return (
     <nav aria-label="Article pages" className="flex items-center justify-center gap-2 sm:gap-3">
-      <StepLink page={current - 1} disabled={current <= 1} dir="prev" />
+      <StepLink page={current - 1} disabled={current <= 1} dir="prev" base={base} />
 
       {/* Numbers (tablet and up) */}
       <ol className="hidden items-center gap-2 md:flex">
@@ -63,7 +86,7 @@ export default function InsightsPagination({ current, total }: { current: number
                   {p}
                 </span>
               ) : (
-                <Link href={insightsPageHref(p)} aria-label={`Page ${p}`} className={`${pill} px-3 ${idle}`}>
+                <Link href={insightsPageHref(p, base)} aria-label={`Page ${p}`} className={`${pill} px-3 ${idle}`}>
                   {p}
                 </Link>
               )}
@@ -77,7 +100,7 @@ export default function InsightsPagination({ current, total }: { current: number
         Page {current} <span className="text-muted-foreground">of {total}</span>
       </p>
 
-      <StepLink page={current + 1} disabled={current >= total} dir="next" />
+      <StepLink page={current + 1} disabled={current >= total} dir="next" base={base} />
     </nav>
   );
 }

@@ -26,7 +26,7 @@ export default function BookingSection() {
             team.
           </p>
           <ul className="flex flex-col gap-3 type-body-m text-foreground">
-            {["30 minutes with the DXG team", "Video call, link sent on confirmation", "No pressure. No pitch deck."].map((t) => (
+            {["30 minutes with the DXG team", "Video call, link sent on confirmation"].map((t) => (
               <li key={t} className="flex items-center gap-3">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
                 {t}

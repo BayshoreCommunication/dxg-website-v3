@@ -19,12 +19,12 @@ export async function generateStaticParams() {
   return slugs.length > 0 ? slugs : [{ slug: "__placeholder__" }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/insight/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/insights/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const insight = await getInsight(slug);
   if (!insight) return { title: "Article not found" };
 
-  const path = `/insight/${insight.slug}`;
+  const path = `/insights/${insight.slug}`;
   const images = insight.cover ? [{ url: insight.cover.src, width: 750, height: 383, alt: insight.cover.alt }] : undefined;
   return {
     title: insight.title,
@@ -43,12 +43,12 @@ export async function generateMetadata({ params }: PageProps<"/insight/[slug]">)
   };
 }
 
-async function Article({ params }: Pick<PageProps<"/insight/[slug]">, "params">) {
+async function Article({ params }: Pick<PageProps<"/insights/[slug]">, "params">) {
   const { slug } = await params;
   const [insight, all] = await Promise.all([getInsight(slug), getInsights()]);
   if (!insight) notFound();
 
-  const url = `${siteUrl}/insight/${insight.slug}`;
+  const url = `${siteUrl}/insights/${insight.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -77,7 +77,7 @@ async function Article({ params }: Pick<PageProps<"/insight/[slug]">, "params">)
 
 // Params are read inside Suspense so a post that wasn't prerendered gets the page shell instantly
 // and streams in (then is cached). An unknown slug streams the 404 page with a noindex tag.
-export default function InsightArticlePage({ params }: PageProps<"/insight/[slug]">) {
+export default function InsightArticlePage({ params }: PageProps<"/insights/[slug]">) {
   return (
     <>
       <Suspense fallback={<ArticleSkeleton />}>

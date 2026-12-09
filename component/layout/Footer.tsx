@@ -2,7 +2,7 @@ import Link from "next/link";
 import Reveal from "@/component/motion/Reveal";
 import Logo from "@/component/ui/Logo";
 import SocialIcon from "@/component/ui/SocialIcon";
-import { contactInfo, legalLinks, navLinks, serviceLinks, siteName, siteShortName, socialLinks } from "@/config/site";
+import { contactInfo, legalLinks, navLinks, serviceLinks, servicePagesLive, siteName, siteShortName, socialLinks } from "@/config/site";
 import NewsletterForm from "./NewsletterForm";
 
 const linkClass = "type-body-s lg:text-[0.9375rem] text-muted-foreground transition-colors hover:text-primary";
@@ -34,7 +34,7 @@ export default function Footer() {
               <ul className="flex flex-col gap-4">
                 {serviceLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className={linkClass}>
+                    <Link href={servicePagesLive ? l.href : "/capabilities"} className={linkClass}>
                       {l.label}
                     </Link>
                   </li>

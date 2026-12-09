@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatInsightDate, type InsightSummary } from "@/lib/insights/shared";
 
-export const insightHref = (slug: string) => `/insight/${slug}`;
+export const insightHref = (slug: string) => `/insights/${slug}`;
 
 export function ArrowRight({ className = "size-4" }: { className?: string }) {
   return (
@@ -77,7 +77,7 @@ export function InsightCard({ insight }: { insight: InsightSummary }) {
       />
 
       <div className="flex flex-1 flex-col gap-4 p-6">
-        <p className="type-eyebrow text-primary">{insight.category ?? "Blog"}</p>
+        <p className="type-eyebrow text-primary">{insight.category}</p>
         <h3 className="line-clamp-3 type-card-title-l text-foreground transition-colors duration-300 group-hover:text-primary">
           <Link href={insightHref(insight.slug)} className="after:absolute after:inset-0 after:content-['']">
             {insight.title}
@@ -115,7 +115,7 @@ export function FeaturedInsightCard({ insight }: { insight: InsightSummary }) {
           <span className="rounded-full bg-primary px-3 py-1 type-label-caps font-semibold text-primary-foreground">
             Latest
           </span>
-          <span className="type-eyebrow text-primary">{insight.category ?? "Blog"}</span>
+          <span className="type-eyebrow text-primary">{insight.category}</span>
         </p>
         <h2 className="type-case-title text-foreground transition-colors duration-300 group-hover:text-primary">
           <Link href={insightHref(insight.slug)} className="after:absolute after:inset-0 after:content-['']">

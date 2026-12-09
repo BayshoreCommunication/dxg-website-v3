@@ -4,7 +4,7 @@ import Button from "@/component/ui/Button";
 
 // Figma: Homepage Desktop 1440 — V3 → "CTA Section"
 // Section padding 0 / 128 bottom. CTA Banner: radius 24, padding 80/88, card fill + linear wash,
-// 1px primary-border-hover stroke, two radial glows, outlined "?" decor (520px, 2px stroke, 50%).
+// 1px primary-border-hover stroke, two radial glows (outlined "?" decor removed per client).
 export default function CtaSection() {
   return (
     <section aria-labelledby="cta-heading" className="bg-background pb-12 md:pb-16 lg:pb-20">
@@ -20,15 +20,6 @@ export default function CtaSection() {
               aria-hidden="true"
               className="pointer-events-none absolute top-[180px] -left-[220px] -z-10 size-[500px] rounded-full bg-[radial-gradient(closest-side,rgb(0_131_213/0.12),transparent)]"
             />
-
-            {/* Decor Mark */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-4 -right-10 -z-10 text-[320px] leading-none font-semibold text-transparent opacity-50 select-none md:text-[520px]"
-              style={{ WebkitTextStroke: "2px var(--color-number-outline)" }}
-            >
-              ?
-            </span>
 
             {/* CTA Copy */}
             <div className="flex max-w-[628px] flex-col gap-6">
