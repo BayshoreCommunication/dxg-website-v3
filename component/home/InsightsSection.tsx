@@ -1,54 +1,57 @@
 import { Suspense } from "react";
+import InsightsTabs, { InsightsFilterPills, insightsGridClass } from "@/component/home/InsightsTabs";
 import PodcastComingSoonCard from "@/component/home/PodcastComingSoonCard";
 import { InsightCard } from "@/component/insights/InsightCard";
 import Reveal from "@/component/motion/Reveal";
 import Button from "@/component/ui/Button";
-import { HOME_BLOG_COUNT } from "@/config/insights";
+import { HOME_BLOG_COUNT, HOME_BLOG_TAB_COUNT } from "@/config/insights";
 import { getInsightsPage } from "@/lib/insights";
 
-const gridClass = "grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6";
 const cardReveal = "h-full";
 
-// The newest posts from the blog API, then the podcast "Coming soon" card: three photo cards in
-// one row (client: the text-only row below and the Blog/Podcast filter were confusing, removed).
+// The newest posts from the blog API and the podcast "Coming soon" card, behind All / Blog / Podcast
+// tabs (client request). "All" shows HOME_BLOG_COUNT posts beside the podcast card; "Blog" shows
+// HOME_BLOG_TAB_COUNT posts.
 async function LatestInsights() {
   const { items } = await getInsightsPage(1);
-  const posts = items.slice(0, HOME_BLOG_COUNT);
+  const posts = items.slice(0, HOME_BLOG_TAB_COUNT);
 
   return (
-    <ul className={gridClass}>
-      {posts.map((post, i) => (
-        <li key={post.slug}>
-          <Reveal delay={0.08 * i} className={cardReveal}>
-            <InsightCard insight={post} />
-          </Reveal>
-        </li>
+    <InsightsTabs
+      allPostCount={HOME_BLOG_COUNT}
+      posts={posts.map((post, i) => (
+        <Reveal key={post.slug} delay={0.08 * i} className={cardReveal}>
+          <InsightCard insight={post} />
+        </Reveal>
       ))}
-      <li>
-        <Reveal delay={0.08 * posts.length} className={cardReveal}>
+      podcast={
+        <Reveal delay={0.08 * HOME_BLOG_COUNT} className={cardReveal}>
           <PodcastComingSoonCard />
         </Reveal>
-      </li>
-    </ul>
+      }
+    />
   );
 }
 
 function LatestInsightsSkeleton() {
   const pulse = "animate-pulse motion-reduce:animate-none";
   return (
-    <ul aria-busy="true" aria-label="Loading articles" className={gridClass}>
-      {Array.from({ length: HOME_BLOG_COUNT + 1 }, (_, i) => (
-        <li key={i} className="overflow-hidden rounded-card border border-border bg-card">
-          <div className={`aspect-[750/383] bg-surface ${pulse}`} />
-          <div className="flex flex-col gap-4 p-6">
-            <div className={`h-3 w-24 rounded-full bg-primary/20 ${pulse}`} />
-            <div className={`h-5 w-full rounded-full bg-surface ${pulse}`} />
-            <div className={`h-5 w-2/3 rounded-full bg-surface ${pulse}`} />
-            <div className={`mt-4 h-3 w-40 rounded-full bg-surface ${pulse}`} />
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-8">
+      <InsightsFilterPills active="all" />
+      <ul aria-busy="true" aria-label="Loading articles" className={insightsGridClass}>
+        {Array.from({ length: HOME_BLOG_COUNT + 1 }, (_, i) => (
+          <li key={i} className="overflow-hidden rounded-card border border-border bg-card">
+            <div className={`aspect-[750/383] bg-surface ${pulse}`} />
+            <div className="flex flex-col gap-4 p-6">
+              <div className={`h-3 w-24 rounded-full bg-primary/20 ${pulse}`} />
+              <div className={`h-5 w-full rounded-full bg-surface ${pulse}`} />
+              <div className={`h-5 w-2/3 rounded-full bg-surface ${pulse}`} />
+              <div className={`mt-4 h-3 w-40 rounded-full bg-surface ${pulse}`} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

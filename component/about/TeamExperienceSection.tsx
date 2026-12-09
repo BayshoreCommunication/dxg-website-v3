@@ -5,10 +5,10 @@ import { teamStats } from "@/config/about";
 import statsImage from "@/public/assets/about/team-experience.jpg";
 
 // Figma: About → "Our Team Experience" stats panel. The "How We Show Up" photo cards above it
-// were removed per client; a brochure-based "How we work" section is planned in their place.
+// were removed per client; "How we work" (HowWeWorkSection) now sits above it.
 export default function TeamExperienceSection() {
   return (
-    <section aria-labelledby="team-experience-heading" className="bg-background pt-12 md:pt-16 lg:pt-20">
+    <section aria-labelledby="team-experience-heading" className="bg-background">
       <div className="site-container">
         {/* Team Experience Panel */}
         <Reveal>

@@ -47,14 +47,16 @@ export const services: Service[] = [
   service("Meeting Planning Support", "Support", "calendar", meetingPlanning),
 ];
 
+// Copy from the Capabilities Brochure → FINAL VERSION → page 22 ("How we work"). The home
+// "What we do" section reads the same lists, so both pages stay word-for-word with the brochure.
 export const processSteps: { title: Pillar; copy: string }[] = [
-  { title: "Shape", copy: "Decide what the event needs to say and how it should feel." },
-  { title: "Produce", copy: "Plan it, build it and call the show." },
-  { title: "Support", copy: "Keep speakers, content and your team covered before, during and after." },
+  { title: "Shape", copy: "Guide what your event needs to say and how it should look and feel." },
+  { title: "Produce", copy: "Plan it, build it, and call the show." },
+  { title: "Support", copy: "Manage speakers and content, and capture the event so it lives on." },
 ];
 
 export const outcomes = [
-  { word: "Clarity.", copy: "You know what it says, how it looks and what it costs before you commit." },
-  { word: "Control.", copy: "One producer owns the show, with no handoffs." },
-  { word: "Confidence.", copy: "Your whole team is covered, start to finish." },
+  { word: "Clarity.", copy: "Know what it says, looks like and costs before you commit." },
+  { word: "Control.", copy: "The show runs the way we planned it." },
+  { word: "Confidence.", copy: "Your speakers, team and attendees covered, start to finish." },
 ];

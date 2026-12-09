@@ -13,5 +13,8 @@ export const podcast: { cover: StaticImageData; subscribeHref: string } = {
   subscribeHref: "#newsletter-email",
 };
 
-/** Number of blog posts shown beside the podcast card on the home page. */
+/** Number of blog posts shown beside the podcast card on the home page ("All" tab). */
 export const HOME_BLOG_COUNT = 2;
+
+/** Number of blog posts shown under the home page "Blog" tab (one full row). */
+export const HOME_BLOG_TAB_COUNT = 3;

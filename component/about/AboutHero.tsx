@@ -13,7 +13,7 @@ export default function AboutHero() {
     <section
       aria-labelledby="about-heading"
       data-hero
-      className="relative isolate -mt-20 flex min-h-[600px] items-center overflow-hidden bg-background pt-32 pb-16 md:-mt-24 md:min-h-[680px] md:pt-40 md:pb-20 lg:min-h-[781px]"
+      className="relative isolate -mt-20 flex min-h-[600px] items-center overflow-hidden bg-background pt-32 pb-10 md:-mt-24 md:min-h-[680px] md:pt-40 md:pb-8 lg:min-h-[781px]"
     >
       <Image
         src={heroImage}

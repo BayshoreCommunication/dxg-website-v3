@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Reveal from "@/component/motion/Reveal";
+import { outcomes, processSteps, type Pillar } from "@/config/capabilities";
 import { serviceLinks, servicePagesLive, type NavLink } from "@/config/site";
 
 // Figma: Homepage Desktop 1440 — V3 → "What We Do Section"
+// Copy: Capabilities Brochure → FINAL VERSION → page 22 ("How we work").
 // Padding 144/128, gap 64. Pillar panels 368 wide (radius 24, padding 40, gap 32), gap 24.
 // Outcome cards: icon-tile fill, primary-border-hover stroke, radius 20, padding 24.
 
@@ -12,10 +14,12 @@ const service = (label: string): NavLink => {
   return link;
 };
 
+const copyOf = (pillar: Pillar) => processSteps.find((s) => s.title === pillar)!.copy;
+
 const pillars = [
   {
     title: "Shape",
-    description: "Decide what the event needs to say and how it should feel.",
+    description: copyOf("Shape"),
     services: [
       service("Event Creative & Experience Design"),
       service("Event Content Production"),
@@ -24,7 +28,7 @@ const pillars = [
   },
   {
     title: "Produce",
-    description: "Plan it, build it and call the show.",
+    description: copyOf("Produce"),
     services: [
       service("Event Production Management"),
       service("Audiovisual Production"),
@@ -33,15 +37,9 @@ const pillars = [
   },
   {
     title: "Support",
-    description: "Keep speakers, content and your team covered before, during and after.",
+    description: copyOf("Support"),
     services: [service("Event Videography & Photography"), service("Meeting Planning Support")],
   },
-];
-
-const outcomes = [
-  { title: "Clarity.", copy: "You know what it says, how it looks and what it costs before you commit." },
-  { title: "Control.", copy: "One producer owns the show, with no handoffs." },
-  { title: "Confidence.", copy: "Your whole team is covered, start to finish." },
 ];
 
 export default function WhatWeDoSection() {
@@ -60,7 +58,7 @@ export default function WhatWeDoSection() {
         {/* What We Do Header */}
         <div className="flex flex-col items-center gap-6 text-center lg:flex-row lg:items-end lg:justify-between lg:text-left">
           <Reveal className="flex flex-col items-center gap-6 lg:items-start">
-            <p className="type-eyebrow text-primary">What we do</p>
+            <p className="type-eyebrow text-primary">How we work</p>
             <h2 id="what-we-do-heading" className="type-section-h2 text-foreground">
               Shape. Produce.
               <br />
@@ -132,9 +130,9 @@ export default function WhatWeDoSection() {
 
           <div className="grid gap-6 md:grid-cols-3">
             {outcomes.map((o, i) => (
-              <Reveal key={o.title} delay={0.08 * i} className="h-full">
+              <Reveal key={o.word} delay={0.08 * i} className="h-full">
                 <div className="flex h-full flex-col gap-2 rounded-card border border-primary-border-hover bg-icon-tile p-6">
-                  <h4 className="type-card-title-l text-primary">{o.title}</h4>
+                  <h4 className="type-card-title-l text-primary">{o.word}</h4>
                   <p className="type-body-m text-foreground">{o.copy}</p>
                 </div>
               </Reveal>

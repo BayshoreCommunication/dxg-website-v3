@@ -23,8 +23,8 @@ export default function LeadershipSection() {
           <Reveal delay={0.1} className="max-w-[440px]">
             <p className="type-body-l text-muted-foreground">
               The people behind DXG&apos;s shows bring creativity, technical expertise, and hands-on experience from
-              both the venue and independent sides of the industry. From planning to show day, our leadership team
-              works as an extension of yours.
+              both the venue and independent sides of the industry. From planning to show day, our leadership team works
+              as an extension of yours.
             </p>
           </Reveal>
         </div>
@@ -39,16 +39,20 @@ export default function LeadershipSection() {
                 >
                   {/* client: the old 64px thumbnails were too small; portrait + name side by side */}
                   <div className="flex items-end gap-5">
-                    <div className="relative h-32 w-28 shrink-0 overflow-hidden rounded-2xl border border-border bg-surface md:h-36 md:w-32">
+                    {/* frame matches the portraits' dark backdrop; each photo is offset (photoTop) so
+                        every head has the same room above it (client) */}
+                    <div className="relative h-32 w-28 shrink-0 overflow-hidden rounded-2xl border border-border bg-background md:h-36 md:w-32">
                       {p.photo && (
-                        <Image
-                          src={p.photo}
-                          alt={`Portrait of ${p.name}`}
-                          fill
-                          quality={90}
-                          sizes="128px"
-                          className="object-cover object-top"
-                        />
+                        <div className="absolute inset-x-0 bottom-0" style={{ top: `${p.photoTop ?? 0}%` }}>
+                          <Image
+                            src={p.photo}
+                            alt={`Portrait of ${p.name}`}
+                            fill
+                            quality={90}
+                            sizes="128px"
+                            className="object-cover object-top"
+                          />
+                        </div>
                       )}
                     </div>
                     <div className="flex flex-col gap-1 pb-1">
