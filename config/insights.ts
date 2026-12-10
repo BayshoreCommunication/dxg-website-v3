@@ -18,3 +18,14 @@ export const HOME_BLOG_COUNT = 2;
 
 /** Number of blog posts shown under the home page "Blog" tab (one full row). */
 export const HOME_BLOG_TAB_COUNT = 3;
+
+/**
+ * Local covers that replace a post's CMS image, keyed by post slug. Use for posts whose CMS
+ * image the client has replaced but not yet uploaded to the dashboard.
+ */
+export const insightCoverOverrides: Record<string, { src: string; alt: string }> = {
+  "from-load-in-to-load-out-the-full-lifecycle-of-a-professional-event-production": {
+    src: "/assets/insights/load-in-to-load-out.png",
+    alt: "Crew loading in staging and truss beside a live festival stage and crowd",
+  },
+};

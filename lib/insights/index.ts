@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { insightCoverOverrides } from "@/config/insights";
 import { categorize } from "@/lib/insights/categories";
 import { htmlToText, renderArticleHtml } from "@/lib/insights/html";
 import {
@@ -47,6 +48,8 @@ const WORDS_PER_MINUTE = 225;
 
 /** Covers stored inline as base64 are served by /insights/[slug]/cover so pages stay light. */
 const coverOf = (post: ApiPost): InsightCover | null => {
+  const override = insightCoverOverrides[post.slug];
+  if (override) return override;
   const url = post.featuredImage?.image?.url;
   if (!url) return null;
   const alt = (post.featuredImage?.altText || post.title).replace(/_/g, ":").trim();
