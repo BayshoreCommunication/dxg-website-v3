@@ -47,7 +47,7 @@ const placeholderServices = (label: string): WorkServices => {
 // Placeholder photos for the cards the client hasn't sent yet (the six home case-study images).
 const img = {
   a: caseStudies.aviSpl.image,
-  b: caseStudies.bitcoin.image,
+  b: caseStudies.bitcon.image,
   c: caseStudies.sepc.image,
   d: caseStudies.gma.image,
   e: caseStudies.gih.image,

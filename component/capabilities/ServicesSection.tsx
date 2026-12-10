@@ -1,6 +1,7 @@
 import ServiceCard, { ServiceHelpCard } from "@/component/capabilities/ServiceCard";
 import PlayheadReveal from "@/component/motion/PlayheadReveal";
 import Reveal from "@/component/motion/Reveal";
+import BrandIconTile from "@/component/ui/BrandIconTile";
 import { processSteps, services } from "@/config/capabilities";
 
 // Each pillar row: big solid-white heading and short copy, then its services.
@@ -39,10 +40,18 @@ export default function ServicesSection() {
               className="grid gap-5 md:gap-6 xl:grid-cols-[280px_minmax(0,1fr)] xl:items-center xl:gap-8"
             >
               <div className="flex flex-col items-center gap-3 text-center md:items-start md:text-left">
-                {/* Solid white, like the "Clarity." outcome words (no outline) */}
-                <h3 className="type-display-h1 text-foreground">
-                  <PlayheadReveal lines={[{ text: `${pillar.title}.` }]} startDelay={0.15} />
-                </h3>
+                <div className="flex items-center gap-4">
+                  {/* Josefin Sans letters sit ~0.12em above the line-box centre, and text-trim can't
+                      reach PlayheadReveal's per-letter boxes: lift the tile by that much, in the
+                      heading's em (type-display-h1 sets the font-size) */}
+                  <Reveal y={12} className="type-display-h1 -translate-y-[0.12em]">
+                    <BrandIconTile icon={pillar.icon} />
+                  </Reveal>
+                  {/* Solid white, like the "Clarity." outcome words (no outline) */}
+                  <h3 className="type-display-h1 text-foreground">
+                    <PlayheadReveal lines={[{ text: `${pillar.title}.` }]} startDelay={0.15} />
+                  </h3>
+                </div>
                 <Reveal y={12}>
                   <p className="max-w-[360px] type-body-l text-muted-foreground">{pillar.copy}</p>
                 </Reveal>

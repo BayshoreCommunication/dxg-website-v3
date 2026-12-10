@@ -4,6 +4,7 @@ import { useInView } from "motion/react";
 import { useRef } from "react";
 import PlayheadReveal from "@/component/motion/PlayheadReveal";
 import Reveal from "@/component/motion/Reveal";
+import BrandIconTile from "@/component/ui/BrandIconTile";
 import { outcomes } from "@/config/capabilities";
 
 // Same rhythm as the home "Led by Producers." headline (PlayheadReveal defaults).
@@ -54,8 +55,13 @@ export default function OutcomesSection() {
                   startDelay={startDelays[i]}
                   className="type-outcome-word"
                 />
-                <Reveal delay={startDelays[i] + 0.2} y={12} className="max-w-[400px] lg:w-[340px] lg:shrink-0 lg:pb-4">
-                  <p className="type-body-l text-muted-foreground">{o.copy}</p>
+                <Reveal
+                  delay={startDelays[i] + 0.2}
+                  y={12}
+                  className="flex max-w-[400px] flex-col items-center gap-4 md:flex-row md:items-center lg:w-[400px] lg:shrink-0 lg:pb-4"
+                >
+                  <BrandIconTile icon={o.icon} size="sm" />
+                  <p className="type-body-l text-trim text-muted-foreground">{o.copy}</p>
                 </Reveal>
               </li>
             );

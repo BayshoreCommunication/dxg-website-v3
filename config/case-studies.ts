@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
-import aviSpl from "@/public/assets/case-studies/avi-spl-sas-2025.jpg";
-import bitcoin from "@/public/assets/case-studies/bitcoin-2022.jpg";
+import aviSpl from "@/public/assets/case-studies/AVI-SPL-SAS-2025.png";
+import bitcon from "@/public/assets/case-studies/bitcon-2022.jpg";
 import gih from "@/public/assets/case-studies/gih-ac-2026.jpg";
 import gma from "@/public/assets/case-studies/gma-june-2024.jpg";
 import sepc from "@/public/assets/case-studies/sepc-nashville-2026.jpg";
@@ -23,7 +23,7 @@ const caseStudy = (slug: string, title: string, image: StaticImageData): CaseStu
 // Images exported from Figma at 2x (Case Study Mosaic → Image layers).
 export const caseStudies = {
   aviSpl: caseStudy("avi-spl-sas-2025", "AVI-SPL SAS 2025", aviSpl),
-  bitcoin: caseStudy("bitcoin-2022", "Bitcoin 2022", bitcoin),
+  bitcon: caseStudy("bitcon-2022", "Bitcon 2022", bitcon),
   sepc: caseStudy("sepc-nashville-2026", "SEPC Nashville 2026", sepc),
   gma: caseStudy("gma-june-2024", "GMA June 2024", gma),
   gih: caseStudy("gih-ac-2026", "GIH AC 2026", gih),
@@ -36,6 +36,6 @@ export const caseStudies = {
  * Row B — one tall tile left, two stacked tiles right.
  */
 export const featuredMosaic = [
-  { tall: caseStudies.sepc, stacked: [caseStudies.aviSpl, caseStudies.bitcoin], tallSide: "right" },
+  { tall: caseStudies.sepc, stacked: [caseStudies.aviSpl, caseStudies.bitcon], tallSide: "right" },
   { tall: caseStudies.gma, stacked: [caseStudies.gih, caseStudies.shriners], tallSide: "left" },
 ] as const;

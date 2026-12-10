@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/component/motion/Reveal";
+import BrandIconTile from "@/component/ui/BrandIconTile";
 import { outcomes, processSteps, type Pillar } from "@/config/capabilities";
 import { serviceLinks, servicePagesLive, type NavLink } from "@/config/site";
 
@@ -14,12 +16,11 @@ const service = (label: string): NavLink => {
   return link;
 };
 
-const copyOf = (pillar: Pillar) => processSteps.find((s) => s.title === pillar)!.copy;
+const stepOf = (pillar: Pillar) => processSteps.find((s) => s.title === pillar)!;
 
 const pillars = [
   {
-    title: "Shape",
-    description: copyOf("Shape"),
+    ...stepOf("Shape"),
     services: [
       service("Event Creative & Experience Design"),
       service("Event Content Production"),
@@ -27,8 +28,7 @@ const pillars = [
     ],
   },
   {
-    title: "Produce",
-    description: copyOf("Produce"),
+    ...stepOf("Produce"),
     services: [
       service("Event Production Management"),
       service("Audiovisual Production"),
@@ -36,8 +36,7 @@ const pillars = [
     ],
   },
   {
-    title: "Support",
-    description: copyOf("Support"),
+    ...stepOf("Support"),
     services: [service("Event Videography & Photography"), service("Meeting Planning Support")],
   },
 ];
@@ -87,10 +86,13 @@ export default function WhatWeDoSection() {
                   className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-l from-primary/70 via-primary/20 to-transparent"
                 />
 
-                {/* Pillar Copy */}
+                {/* Pillar Title + Icon, Copy */}
                 <div className="flex flex-col gap-3">
-                  <h3 className="type-pillar-title text-primary">{p.title}</h3>
-                  <p className="type-body-m text-muted-foreground">{p.description}</p>
+                  <div className="flex items-center justify-between gap-4">
+                    <h3 className="type-pillar-title text-trim text-primary">{p.title}</h3>
+                    <BrandIconTile icon={p.icon} />
+                  </div>
+                  <p className="type-body-m text-muted-foreground">{p.copy}</p>
                 </div>
 
                 {/* Service Links */}
@@ -132,7 +134,10 @@ export default function WhatWeDoSection() {
             {outcomes.map((o, i) => (
               <Reveal key={o.word} delay={0.08 * i} className="h-full">
                 <div className="flex h-full flex-col gap-2 rounded-card border border-primary-border-hover bg-icon-tile p-6">
-                  <h4 className="type-card-title-l text-primary">{o.word}</h4>
+                  <div className="flex items-center justify-between gap-4">
+                    <h4 className="type-card-title-l text-trim text-primary">{o.word}</h4>
+                    <Image src={o.icon} alt="" className="size-9" />
+                  </div>
                   <p className="type-body-m text-foreground">{o.copy}</p>
                 </div>
               </Reveal>
