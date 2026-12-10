@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import aceJohnson from "@/public/assets/about/ace-johnson.jpg";
 import adamZavodny from "@/public/assets/about/adam-zavodny.jpg";
+import daniJohnson from "@/public/assets/about/dani-johnson.jpg";
 import ericBranch from "@/public/assets/about/eric-branch.jpg";
 import jenniferJohnson from "@/public/assets/about/jennifer-johnson.jpg";
 import suleyUsman from "@/public/assets/about/suley-usman.jpg";
@@ -13,8 +14,7 @@ export const teamStats: { prefix?: string; value: number; label: string }[] = [
 ];
 
 // Figma: About → "Our Leadership Team"
-// Six cards per client, in the client's order (Ace, Adam, Suley, Jennifer, Eric). The sixth is a
-// placeholder until the client sends the details.
+// Six cards per client, in the client's order (Ace, Adam, Suley, Jennifer, Eric, Dani).
 // `photoTop`: how far (as % of the frame height) the portrait sits from the top of its frame. The
 // source photos crop the head at different heights, so each gets its own value; together they give
 // every head the same ~12px of room above it. Negative pulls a photo up when it already has headroom.
@@ -55,9 +55,11 @@ export const leaders: { name: string; role: string; bio: string; photo?: StaticI
     photoTop: -4.6,
   },
   {
-    name: "Team Member",
-    role: "Title to come",
-    bio: "Profile coming soon.",
+    name: "Dani Johnson",
+    role: "VP of Event Operations",
+    bio: "With more than 26 years of producing conferences and convenings across the United States, Dani Johnson is an award-winning creative event producer. She leads DXG’s event operations. Her programs cover nonprofit, advocacy, wellness, and corporate audiences, from high-stakes national conferences to focused leadership gatherings.\n\nDani pairs strong logistics strategy with creative vision. She doesn’t stop at planning the event. She designs how attendees experience it, then builds the operational plan that delivers it, so the details hold up, and the program meets its goals. For you, that means a planning lead who knows the event is judged by its results, not by how busy everyone looked.",
+    photo: daniJohnson,
+    photoTop: 1,
   },
 ];
 

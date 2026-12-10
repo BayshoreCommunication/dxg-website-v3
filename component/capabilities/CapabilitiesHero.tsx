@@ -22,7 +22,7 @@ export default function CapabilitiesHero() {
         placeholder="blur"
         quality={90}
         sizes="100vw"
-        className="-z-20 object-cover object-[center_72%] opacity-70"
+        className="-z-20 object-cover object-center opacity-70"
       />
       {/* Figma "Rectangle 2": solid black behind the copy (to 42%), fading out by 96%, with the
           same black-to-transparent-white haze as the About hero. Mobile gets a flat wash. */}

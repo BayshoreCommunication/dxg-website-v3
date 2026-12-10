@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/component/motion/Reveal";
 import { leaders } from "@/config/about";
+import LeaderBio from "@/component/about/LeaderBio";
 
 const cardShape = "flex h-full flex-col rounded-card border p-6 lg:p-7";
 
@@ -60,7 +61,7 @@ export default function LeadershipSection() {
                       <p className="type-nav-link text-primary">{p.role}</p>
                     </div>
                   </div>
-                  <p className="type-body-s text-muted-foreground">{p.bio}</p>
+                  <LeaderBio bio={p.bio} />
                 </article>
               </Reveal>
             </li>

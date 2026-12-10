@@ -22,7 +22,7 @@ const caseStudy = (slug: string, title: string, image: StaticImageData): CaseStu
 
 // Images exported from Figma at 2x (Case Study Mosaic → Image layers).
 export const caseStudies = {
-  aviSpl: caseStudy("avi-spl-sas-2025", "AVI-SPL SAS 2025", aviSpl),
+  aviSpl: caseStudy("womens-conference-of-florida-2022", "Women’s Conference of Florida 2022", aviSpl),
   bitcon: caseStudy("bitcon-2022", "Bitcon 2022", bitcon),
   sepc: caseStudy("sepc-nashville-2026", "SEPC Nashville 2026", sepc),
   gma: caseStudy("gma-june-2024", "GMA June 2024", gma),
