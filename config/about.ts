@@ -57,7 +57,7 @@ export const leaders: { name: string; role: string; bio: string; photo?: StaticI
   {
     name: "Dani Johnson",
     role: "VP of Event Operations",
-    bio: "With more than 26 years of producing conferences and convenings across the United States, Dani Johnson is an award-winning creative event producer. She leads DXG’s event operations. Her programs cover nonprofit, advocacy, wellness, and corporate audiences, from high-stakes national conferences to focused leadership gatherings.\n\nDani pairs strong logistics strategy with creative vision. She doesn’t stop at planning the event. She designs how attendees experience it, then builds the operational plan that delivers it, so the details hold up, and the program meets its goals. For you, that means a planning lead who knows the event is judged by its results, not by how busy everyone looked.",
+    bio: "Dani Johnson, VP of Event Operations, is an award-winning producer with 26+ years of conferences for nonprofit, advocacy, wellness, and corporate audiences. She pairs logistics strategy with creative vision, designing how attendees experience an event, then building the operational plan that delivers it. For planners, that means a lead who measures the event by its results, not by how busy everyone looked.",
     photo: daniJohnson,
     photoTop: 1,
   },
