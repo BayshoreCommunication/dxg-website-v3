@@ -22,7 +22,7 @@ export default function ContactHero() {
         placeholder="blur"
         quality={90}
         sizes="100vw"
-        className="-z-20 object-cover object-[center_60%] opacity-80"
+        className="-z-20 object-cover object-[center_40%] opacity-80"
       />
       {/* Solid black behind the copy, fading out to the right. Mobile gets a flat wash. */}
       <div
@@ -59,7 +59,7 @@ export default function ContactHero() {
           </Reveal>
           <h1 id="contact-heading" className="type-page-hero text-foreground">
             <PlayheadReveal
-              lines={[{ text: "Talk to a" }, { text: "Producer.", className: "text-primary" }]}
+              lines={[{ text: "Let’s Have a" }, { text: "Conversation.", className: "text-primary" }]}
               startDelay={0.2}
             />
           </h1>
