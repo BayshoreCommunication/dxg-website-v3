@@ -25,20 +25,21 @@ export default function ArticleHero({ insight }: { insight: Insight }) {
           className="-z-20 object-cover object-[center_35%] opacity-80"
         />
       )}
-      {/* Solid black behind the copy, fading out to the right (About hero recipe). Mobile gets a flat wash. */}
+      {/* Same overlay as the Contact hero on every page (client): solid black behind the copy (to 30%),
+          easing out to 10% at the right edge. Mobile gets a flat wash. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,rgb(0_0_0/0.92)_30%,rgb(0_0_0/0.6)_55%,rgb(0_0_0/0.25)_80%,rgb(0_0_0/0.1)_100%)]"
+        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_30%,rgb(0_0_0/0.65)_50%,rgb(0_0_0/0.25)_75%,rgb(0_0_0/0.1)_100%)]"
       />
       {/* Blue glow, top right */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_34.7%_48.7%_at_70.8%_28.2%,rgb(0_131_213/0.25)_0%,rgb(31_188_234/0.05)_48%,transparent_70%)]"
       />
-      {/* Fade into the article */}
+      {/* Contact hero recipe: light shade under the navbar, fade into the page at the bottom */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35)_0%,transparent_25%,transparent_60%,var(--color-background))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.3)_0%,transparent_25%,transparent_70%,var(--color-background))]"
       />
 
       <div className="site-container flex flex-col items-center gap-6 text-center md:items-start md:text-left">

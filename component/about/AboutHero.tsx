@@ -25,17 +25,17 @@ export default function AboutHero() {
         sizes="100vw"
         className="-z-20 object-cover"
       />
-      {/* Figma "Rectangle 2": solid black behind the copy (to 25%), fading out by 58%.
-          Figma fades black into transparent white, which leaves the soft light haze the
-          client asked to keep; the middle stops reproduce it. Mobile centres the copy, so it gets a flat wash. */}
+      {/* Same overlay as the Contact hero on every page (client): solid black behind the copy (to 30%),
+          easing out to 10% at the right edge. Mobile gets a flat wash. The photo stays at full brightness:
+          this ballroom is already dark blue, so dimming it made it too black. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_25%,rgb(85_85_85/0.667)_36%,rgb(170_170_170/0.333)_47%,rgb(255_255_255/0)_58%)]"
+        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_30%,rgb(0_0_0/0.65)_50%,rgb(0_0_0/0.25)_75%,rgb(0_0_0/0.1)_100%)]"
       />
-      {/* Figma "Gradient": fade into the page over the bottom third */}
+      {/* Contact hero recipe: light shade under the navbar, fade into the page at the bottom */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_66%,var(--color-background))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.3)_0%,transparent_25%,transparent_70%,var(--color-background))]"
       />
 
       <div className="site-container flex flex-col items-center gap-6 text-center md:items-start md:text-left">

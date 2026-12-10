@@ -23,22 +23,23 @@ export default function WorkHero() {
         placeholder="blur"
         quality={90}
         sizes="100vw"
-        className="-z-20 object-cover object-[center_40%] opacity-70"
+        className="-z-20 object-cover object-[center_40%] opacity-80"
       />
-      {/* black behind the copy, fading out to the right; flat wash on mobile */}
+      {/* Same overlay as the Contact hero on every page (client): solid black behind the copy (to 30%),
+          easing out to 10% at the right edge. Mobile gets a flat wash. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_38%,rgb(0_0_0/0.6)_58%,rgb(0_0_0/0.25)_80%,rgb(0_0_0/0.1)_100%)]"
+        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_30%,rgb(0_0_0/0.65)_50%,rgb(0_0_0/0.25)_75%,rgb(0_0_0/0.1)_100%)]"
       />
       {/* Ambient Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_45%_70%_at_80%_20%,rgb(31_188_234/0.14),transparent_70%),radial-gradient(ellipse_40%_50%_at_0%_100%,rgb(0_131_213/0.06),transparent_70%)]"
       />
-      {/* soft edge into the gallery (over the glow too, so no line shows) */}
+      {/* Contact hero recipe: light shade under the navbar, fade into the gallery (over the glow too, so no line shows) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_55%,var(--color-background)_98%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.3)_0%,transparent_25%,transparent_70%,var(--color-background))]"
       />
 
       <div className="site-container flex flex-col items-center gap-6 text-center md:items-start md:text-left">

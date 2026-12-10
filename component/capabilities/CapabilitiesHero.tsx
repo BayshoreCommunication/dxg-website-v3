@@ -22,23 +22,23 @@ export default function CapabilitiesHero() {
         placeholder="blur"
         quality={90}
         sizes="100vw"
-        className="-z-20 object-cover object-center opacity-70"
+        className="-z-20 object-cover object-center opacity-80"
       />
-      {/* Figma "Rectangle 2": solid black behind the copy (to 42%), fading out by 96%, with the
-          same black-to-transparent-white haze as the About hero. Mobile gets a flat wash. */}
+      {/* Same overlay as the Contact hero on every page (client): solid black behind the copy (to 30%),
+          easing out to 10% at the right edge. Mobile gets a flat wash. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_42%,rgb(85_85_85/0.667)_60%,rgb(170_170_170/0.333)_78%,rgb(255_255_255/0)_96%)]"
+        className="absolute inset-0 -z-10 bg-black/70 md:bg-transparent md:bg-[linear-gradient(90deg,#000_0%,#000_30%,rgb(0_0_0/0.65)_50%,rgb(0_0_0/0.25)_75%,rgb(0_0_0/0.1)_100%)]"
       />
       {/* Figma "Gradient": blue radial glow over the top right of the photo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_34.7%_48.7%_at_70.8%_28.2%,rgb(0_131_213/0.3)_0%,rgb(31_188_234/0.06)_48%,transparent_70%)]"
       />
-      {/* soft edge into the Services section */}
+      {/* Contact hero recipe: light shade under the navbar, fade into the page at the bottom */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent_88%,var(--color-background))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.3)_0%,transparent_25%,transparent_70%,var(--color-background))]"
       />
 
       <div className="site-container flex flex-col items-center gap-6 text-center md:items-start md:text-left">
