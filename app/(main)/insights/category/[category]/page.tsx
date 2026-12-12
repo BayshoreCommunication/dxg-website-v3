@@ -5,7 +5,7 @@ import InsightsGridSkeleton from "@/component/insights/InsightsGridSkeleton";
 import InsightsHero from "@/component/insights/InsightsHero";
 import InsightsSection from "@/component/insights/InsightsSection";
 import StrategyCtaSection from "@/component/shared/StrategyCtaSection";
-import { getInsightCategoryCounts, getInsights, getInsightsCategoryPage } from "@/lib/insights";
+import { getInsightCategoryCounts, getInsightsCategoryPage } from "@/lib/insights";
 import { INSIGHT_CATEGORIES, insightCategory, insightCategoryPath } from "@/lib/insights/shared";
 
 // One listing per DXG service (see lib/insights/categories.ts); later pages at ./page/[page].
@@ -39,15 +39,10 @@ async function CategoryListing({ params }: Pick<PageProps<"/insights/category/[c
   return <InsightsSection page={page} categories={categories} allCount={allCount} category={category.id} />;
 }
 
-async function Hero() {
-  const all = await getInsights();
-  return <InsightsHero count={all.length} />;
-}
-
 export default function InsightsCategoryPage({ params }: PageProps<"/insights/category/[category]">) {
   return (
     <>
-      <Hero />
+      <InsightsHero />
       <Suspense fallback={<InsightsGridSkeleton />}>
         <CategoryListing params={params} />
       </Suspense>

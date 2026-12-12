@@ -4,25 +4,32 @@ import PlayheadReveal from "@/component/motion/PlayheadReveal";
 import Reveal from "@/component/motion/Reveal";
 import heroImage from "@/public/assets/insights/insights-hero.jpg";
 
-// Same structure as the Capabilities hero: stage photo (GMA "Imagine the Possible") under a
-// black gradient behind the copy, blue glow, breadcrumb + eyebrow + 96px headline + intro.
-export default function InsightsHero({ count }: { count: number }) {
+// Same structure as the Capabilities hero: ballroom stage photo on the right under a black
+// gradient behind the copy, blue glow, breadcrumb + eyebrow + 96px headline + intro.
+export default function InsightsHero() {
   return (
     <section
       aria-labelledby="insights-heading"
       data-hero
       className="relative isolate -mt-20 flex min-h-[560px] items-center overflow-hidden bg-background pt-32 pb-8 md:-mt-24 md:min-h-[600px] md:pt-40 md:pb-10 lg:min-h-[640px]"
     >
-      <Image
-        src={heroImage}
-        alt=""
-        fill
-        preload
-        placeholder="blur"
-        quality={90}
-        sizes="100vw"
-        className="-z-20 object-cover object-[center_40%] opacity-80"
-      />
+      {/* Client: move the photo right so the stage (the core of the shot) clears the headline and the
+          dark side of the gradient. From md up it fills the right ~62% and fades in on its left edge. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 md:left-[38%] md:[mask-image:linear-gradient(to_right,transparent,#000_22%)]"
+      >
+        <Image
+          src={heroImage}
+          alt=""
+          fill
+          preload
+          placeholder="blur"
+          quality={90}
+          sizes="(min-width: 768px) 62vw, 100vw"
+          className="object-cover object-[center_40%] opacity-80 md:object-[50%_55%]"
+        />
+      </div>
       {/* Same overlay as the Contact hero on every page (client): solid black behind the copy (to 30%),
           easing out to 10% at the right edge. Mobile gets a flat wash. */}
       <div
@@ -40,7 +47,7 @@ export default function InsightsHero({ count }: { count: number }) {
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.3)_0%,transparent_25%,transparent_70%,var(--color-background))]"
       />
 
-      <div className="site-container flex w-full flex-col items-center gap-6 text-center md:flex-row md:items-end md:justify-between md:text-left">
+      <div className="site-container flex w-full flex-col items-center gap-6 text-center md:flex-row md:items-end md:text-left">
         <div className="flex flex-col items-center gap-6 md:items-start">
           {/* Breadcrumb */}
           <Reveal y={12}>
@@ -79,18 +86,6 @@ export default function InsightsHero({ count }: { count: number }) {
             </p>
           </Reveal>
         </div>
-
-        {/* Article count — echoes the outlined numerals used across the site */}
-        {count > 0 && (
-          <Reveal delay={0.6} className="hidden shrink-0 flex-col items-end gap-1 lg:flex">
-            <span aria-hidden="true" className="type-outline-l text-transparent tabular-nums [-webkit-text-stroke:1.5px_rgb(255_255_255/0.55)]">
-              {count}
-            </span>
-            <span className="type-label-caps text-foreground/80">
-              <span className="sr-only">{count} </span>Articles published
-            </span>
-          </Reveal>
-        )}
       </div>
     </section>
   );

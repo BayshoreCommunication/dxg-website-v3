@@ -38,17 +38,12 @@ async function ArchivePage({ params }: Pick<PageProps<"/insights/page/[page]">, 
   return <InsightsSection page={page} categories={categories} allCount={page.total} />;
 }
 
-async function Hero() {
-  const { total } = await getInsightsPage(1);
-  return <InsightsHero count={total} />;
-}
-
 // The hero is the same on every page, so it stays in the static shell; the page's
 // articles (which depend on the URL) stream in behind a card skeleton.
 export default function InsightsArchivePage({ params }: PageProps<"/insights/page/[page]">) {
   return (
     <>
-      <Hero />
+      <InsightsHero />
       <Suspense fallback={<InsightsGridSkeleton />}>
         <ArchivePage params={params} />
       </Suspense>

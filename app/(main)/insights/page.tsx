@@ -20,7 +20,7 @@ export default async function InsightsPage() {
 
   return (
     <>
-      <InsightsHero count={page.total} />
+      <InsightsHero />
       <InsightsSection page={page} categories={categories} allCount={page.total} />
       <StrategyCtaSection />
     </>

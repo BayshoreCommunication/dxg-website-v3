@@ -5,7 +5,7 @@ import InsightsGridSkeleton from "@/component/insights/InsightsGridSkeleton";
 import InsightsHero from "@/component/insights/InsightsHero";
 import InsightsSection from "@/component/insights/InsightsSection";
 import StrategyCtaSection from "@/component/shared/StrategyCtaSection";
-import { getInsightCategoryCounts, getInsights, getInsightsCategoryPage } from "@/lib/insights";
+import { getInsightCategoryCounts, getInsightsCategoryPage } from "@/lib/insights";
 import { insightCategory, insightCategoryPath } from "@/lib/insights/shared";
 
 type Props = PageProps<"/insights/category/[category]/page/[page]">;
@@ -61,15 +61,10 @@ async function CategoryArchive({ params }: Pick<Props, "params">) {
   return <InsightsSection page={page} categories={categories} allCount={allCount} category={category.id} />;
 }
 
-async function Hero() {
-  const all = await getInsights();
-  return <InsightsHero count={all.length} />;
-}
-
 export default function InsightsCategoryArchivePage({ params }: Props) {
   return (
     <>
-      <Hero />
+      <InsightsHero />
       <Suspense fallback={<InsightsGridSkeleton />}>
         <CategoryArchive params={params} />
       </Suspense>

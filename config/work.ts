@@ -1,10 +1,12 @@
 import type { StaticImageData } from "next/image";
 import { caseStudies } from "@/config/case-studies";
-import { services as allServices, type Pillar } from "@/config/capabilities";
+import type { Pillar } from "@/config/capabilities";
 import aviSpl from "@/public/assets/work/avi-spl.jpg";
 import bit from "@/public/assets/work/blacks-in-technology.jpg";
+import forte from "@/public/assets/work/forte-2025.jpg";
 import gma from "@/public/assets/work/georgia-municipal-association.jpg";
 import gih from "@/public/assets/work/grantmakers-in-health.jpg";
+import hennessy from "@/public/assets/work/hennessy-2024.jpg";
 import sepc from "@/public/assets/work/sepc.jpg";
 import shriners from "@/public/assets/work/shriners.jpg";
 
@@ -37,26 +39,16 @@ export type WorkShowcase = {
   image: StaticImageData;
 };
 
-/** One service, filed under its pillar (for the placeholder cards that list a single service). */
-const placeholderServices = (label: string): WorkServices => {
-  const service = allServices.find((s) => s.label === label);
-  if (!service) throw new Error(`Unknown service: ${label}`);
-  return [{ pillar: service.pillar, items: [label] }];
-};
-
-// Placeholder photos for the cards the client hasn't sent yet (the six home case-study images).
-const img = {
-  a: caseStudies.aviSpl.image,
-  b: caseStudies.bitcon.image,
-  c: caseStudies.sepc.image,
-  d: caseStudies.gma.image,
-  e: caseStudies.gih.image,
-  f: caseStudies.shriners.image,
+// Row 3 services (client sheet): every card shares Shape + Produce; the first adds Support.
+const shape: WorkServices[number] = { pillar: "Shape", items: ["Event Creative & Experience Design"] };
+const produce: WorkServices[number] = {
+  pillar: "Produce",
+  items: ["Event Production Management", "Audiovisual Production"],
 };
 
 // Figma "DXG Figma" → Capabilities Brochure → FINAL VERSION, pages 34–39 (brochure pages 14–19,
-// "Event Showcase"): content and main photo for the first six cards. The other six are placeholders
-// until the client sends six more showcases.
+// "Event Showcase"): content and main photo for the first six cards. Row 3 (the last three) comes
+// from the client's sheet; nine cards in all (client).
 export const workShowcases: WorkShowcase[] = [
   {
     slug: "avi-spl-orlando",
@@ -166,57 +158,35 @@ export const workShowcases: WorkShowcase[] = [
     image: gma,
   },
   {
-    slug: "general-session-sarasota",
+    slug: "general-session-tampa-non-profit",
     category: "non-profit",
     title: "General Session",
-    attendees: "400",
-    location: "Sarasota, FL",
-    services: placeholderServices("Audiovisual Production"),
-    image: img.a,
-  },
-  {
-    slug: "general-session-oxon-hill",
-    category: "corporate",
-    title: "General Session",
-    attendees: "700",
-    location: "Oxon Hill, MD",
-    services: placeholderServices("Event Creative & Experience Design"),
-    image: img.b,
+    attendees: "1,200+",
+    location: "Tampa, FL",
+    services: [
+      shape,
+      produce,
+      { pillar: "Support", items: ["Event Videography"] },
+    ],
+    // Women's Conference of Florida stage (client: "already in place")
+    image: caseStudies.aviSpl.image,
   },
   {
     slug: "general-session-orlando",
     category: "corporate",
     title: "General Session",
-    attendees: "500",
+    attendees: "600+",
     location: "Orlando, FL",
-    services: placeholderServices("Attendee Engagement"),
-    image: img.c,
+    services: [shape, produce],
+    image: forte,
   },
   {
-    slug: "general-session-8-breakout-rooms-grapevine",
+    slug: "general-session-tampa-corporate",
     category: "corporate",
-    title: "General Session / 8 Breakout Rooms",
-    attendees: "450",
-    location: "Grapevine, TX",
-    services: placeholderServices("Event Content Production"),
-    image: img.d,
-  },
-  {
-    slug: "general-session-12-breakout-rooms-orlando",
-    category: "corporate",
-    title: "General Session / 12 Breakout Rooms",
-    attendees: "1,000",
-    location: "Orlando, FL",
-    services: placeholderServices("Audiovisual Production"),
-    image: img.e,
-  },
-  {
-    slug: "general-session-12-breakout-rooms-washington",
-    category: "corporate",
-    title: "General Session / 12 Breakout Rooms",
-    attendees: "1,200",
-    location: "Washington, DC",
-    services: placeholderServices("Hybrid & Virtual Event Production"),
-    image: img.f,
+    title: "General Session",
+    attendees: "200+",
+    location: "Tampa, FL",
+    services: [shape, produce],
+    image: hennessy,
   },
 ];
