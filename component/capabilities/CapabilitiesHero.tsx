@@ -62,7 +62,7 @@ export default function CapabilitiesHero() {
         <Reveal delay={0.05} className="flex flex-col items-center gap-6 md:items-start">
           <p className="type-eyebrow text-primary">What we do</p>
           <h1 id="capabilities-heading" className="type-page-hero text-foreground">
-            The Areas We
+            Where We
             <br />
             <span className="text-primary">Support Planners.</span>
           </h1>

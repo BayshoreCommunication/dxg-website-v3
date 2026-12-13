@@ -93,7 +93,7 @@ export function ServiceHelpCard() {
         </span>
         <ArrowUpRight className="size-5" />
       </div>
-      <p className="mt-auto max-w-[16ch] type-process-title">Not sure which you need? Let&apos;s have a conversation.</p>
+      <p className="mt-auto max-w-[16ch] type-process-title">Not sure which service you need? Let&apos;s have a conversation.</p>
     </Link>
   );
 }
