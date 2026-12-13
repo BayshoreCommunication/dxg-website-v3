@@ -35,7 +35,7 @@ export default function OutcomesSection() {
             <span className="text-primary">From Working With DXG</span>
           </h2>
           <p className="max-w-[580px] type-body-xl text-muted-foreground">
-            We run the production side of your event alongside your team, before, during and after your event.
+            We run the production side of your event along side your team from before, during and after your event.
           </p>
         </Reveal>
 
