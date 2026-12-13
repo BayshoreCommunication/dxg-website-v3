@@ -52,11 +52,11 @@ export default function TextBuildSection() {
 
             {/* Hero Actions */}
             <div className="flex flex-col gap-4 sm:flex-row">
-              <Button href={ctaLinks.proposal} variant="primary" size="lg" arrow>
-                Request a Proposal
-              </Button>
-              <Button href={ctaLinks.producer} variant="outline" size="lg">
+              <Button href={ctaLinks.producer} variant="primary" size="lg" arrow>
                 Let&apos;s Have a Conversation
+              </Button>
+              <Button href={ctaLinks.proposal} variant="outline" size="lg">
+                Request a Proposal
               </Button>
             </div>
           </Reveal>
