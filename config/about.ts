@@ -63,22 +63,34 @@ export const leaders: { name: string; role: string; bio: string; photo?: StaticI
   },
 ];
 
-// "How we work" (client screenshot of the current DXG site): the five-step DXG Successful Process™
-// on the left, the methodology it runs on to the right. Copy is the client's, word for word.
-export type ProcessStepIcon = "trophy" | "route" | "clipboard" | "handshake" | "chart";
+// About → "How we work". This is the client-approved five-stage process used in the
+// horizontal desktop timeline and its vertical mobile counterpart.
+export type ProcessStepIcon = "target" | "compass" | "clipboard" | "headset" | "chart";
 
-export const successSteps: { icon: ProcessStepIcon; copy: string }[] = [
-  { icon: "trophy", copy: "Define what success looks like." },
-  { icon: "route", copy: "Understanding the roadblocks that will stop you." },
-  { icon: "clipboard", copy: "Outline a plan to achieve success." },
-  { icon: "handshake", copy: "Commit to the resources." },
-  { icon: "chart", copy: "Measure the result." },
-];
-
-export const methodology: { title: string; copy: string }[] = [
-  { title: "Strategy & Planning", copy: "We align on your goals, audience, and event requirements." },
-  { title: "Design & Budget Alignment", copy: "We build a plan that matches your vision and your budget." },
-  { title: "Pre-Production", copy: "We coordinate logistics, vendors, timelines, and technical details." },
-  { title: "On-Site Execution", copy: "Our team manages rehearsals, show flow, and live execution." },
-  { title: "Post-Event Support", copy: "We deliver content, recap insights, and support future planning." },
+export const methodology: { title: string; copy: string; icon: ProcessStepIcon }[] = [
+  {
+    title: "Strategy and planning",
+    copy: "We align on your goals, your audience, and the message your event needs to deliver.",
+    icon: "target",
+  },
+  {
+    title: "Design and budget alignment",
+    copy: "We design a production that fits your vision and your budget.",
+    icon: "compass",
+  },
+  {
+    title: "Pre-production",
+    copy: "We build your run of show and production schedule with you, then manage vendors, venue logistics, and technical details.",
+    icon: "clipboard",
+  },
+  {
+    title: "On-site execution",
+    copy: "Our team runs rehearsals, manages show flow, and calls the show.",
+    icon: "headset",
+  },
+  {
+    title: "Post-event support",
+    copy: "We deliver your event content and a recap that sets up next year’s planning.",
+    icon: "chart",
+  },
 ];

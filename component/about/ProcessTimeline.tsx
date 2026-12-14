@@ -2,217 +2,145 @@
 
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef } from "react";
-import { successSteps, type ProcessStepIcon } from "@/config/about";
+import { methodology, type ProcessStepIcon } from "@/config/about";
 import { duration, ease } from "@/lib/motion";
 
-// About → "How we work": the five-step DXG Successful Process™ timeline.
-// Animation, once it scrolls into view: the steps build left to right (connector draws in, ring pops,
-// tick grows, caption rises). After that a soft glow travels along the rings, step 01 to step 05, on a loop.
-
-// 24px line icons, 1.6 stroke, same family as the service icons.
+// 24px line icons drawn for the five stages: aim, design, plan, run the show, recap.
 const icons: Record<ProcessStepIcon, React.ReactNode> = {
-  trophy: (
+  target: (
     <>
-      <path d="M8 4h8v5a4 4 0 01-8 0V4z" />
-      <path d="M8 6H5.5a2.5 2.5 0 002.9 3.9M16 6h2.5a2.5 2.5 0 01-2.9 3.9" />
-      <path d="M12 13v4M9 20.5h6M10 17h4l.5 3.5h-5z" />
+      <circle cx="11" cy="13" r="8.5" />
+      <circle cx="11" cy="13" r="4.75" />
+      <circle cx="11" cy="13" r="1" />
+      <path d="M11 13 19 5M16 5v3h3M18.5 2.5v3h3" />
     </>
   ),
-  route: (
+  compass: (
     <>
-      <circle cx="6" cy="18" r="2.5" />
-      <circle cx="18" cy="6" r="2.5" />
-      <path d="M8.5 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5" />
+      <circle cx="12" cy="4" r="1.75" />
+      <path d="M12 2.25V1M11.2 5.6 6 21M12.8 5.6 18 21" />
+      <path d="M5 14.5a11 11 0 0 0 14 0" />
     </>
   ),
   clipboard: (
     <>
-      <rect x="5" y="4.5" width="14" height="16.5" rx="2" />
-      <rect x="9" y="3" width="6" height="3.5" rx="1" />
-      <path d="M9 11h6M9 14.5h6M9 18h3" />
+      <path d="M8.5 4H6.75A2.25 2.25 0 0 0 4.5 6.25v13a2.25 2.25 0 0 0 2.25 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-13A2.25 2.25 0 0 0 17.25 4H15.5" />
+      <rect x="8.5" y="2" width="7" height="4" rx="1" />
+      <path d="m8 11.5 1.5 1.5 2.75-2.75M14.5 11.75h2M8 16.5 9.5 18l2.75-2.75M14.5 16.75h2" />
     </>
   ),
-  handshake: (
+  headset: (
     <>
-      <path d="M11 17l2 2a1 1 0 103-3" />
-      <path d="M14 14l2.5 2.5a1 1 0 103-3l-3.88-3.88a3 3 0 00-4.24 0l-.88.88a1 1 0 11-3-3l2.81-2.81a5.79 5.79 0 017.06-.87l.47.28a2 2 0 001.42.25L21 4" />
-      <path d="M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 103-3M3 4h8" />
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <path d="M4 13.5h2.5a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM20 13.5h-2.5a1 1 0 0 0-1 1V18a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1z" />
+      <path d="M19.5 19v.25a2.75 2.75 0 0 1-2.75 2.75H14" />
+      <rect x="10.5" y="21" width="3.5" height="2" rx="1" />
     </>
   ),
   chart: (
     <>
-      <path d="M4 4v16h16" />
-      <path d="M8.5 16v-4M12.5 16V8M16.5 16v-6" />
+      <path d="M3.5 3.5v15a2 2 0 0 0 2 2h15" />
+      <path d="m7.5 15 3.75-4.25 3 2.75 5.25-6M15.5 7.5h4v4" />
     </>
   ),
 };
 
-function StepIcon({ name, className }: { name: ProcessStepIcon; className?: string }) {
+// Single cyan ring on a dark core. Alternate steps use the deeper blue, as in the mockup.
+function StepRing({ icon, index }: { icon: ProcessStepIcon; index: number }) {
+  const ring = index % 2 === 0 ? "border-primary" : "border-primary/40";
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
+    <span
+      className={`relative flex size-12 shrink-0 items-center justify-center rounded-full border-[3px] bg-background text-primary lg:size-16 lg:border-4 ${ring}`}
     >
-      {icons[name]}
-    </svg>
-  );
-}
-
-const STEP = 0.32; // stagger between steps (s)
-const START = 0.25; // wait for the panel's own Reveal
-const at = (i: number, offset = 0) => START + i * STEP + offset;
-
-// Travelling glow: each ring lights up and zooms in a little in turn, then the wave starts again
-// from step 01.
-const PULSE = 0.9;
-const pulseTiming = (i: number) => ({
-  duration: PULSE,
-  ease: "easeInOut" as const,
-  delay: at(successSteps.length, 0.4) + i * (PULSE * 0.55),
-  repeat: Infinity,
-  repeatDelay: successSteps.length * PULSE * 0.55 - PULSE + 0.8,
-});
-const pulseGlow = (i: number) => ({ opacity: [0, 1, 0], scale: [1, 1.12, 1], transition: pulseTiming(i) });
-const pulseZoom = (i: number) => ({ scale: [1, 1.08, 1], transition: pulseTiming(i) });
-
-// Concentric ring: thin outer halo, thick cyan band, dark core with the icon. Alternate steps use a
-// deeper band, like the two blues in the client's version.
-function StepRing({
-  icon,
-  index,
-  size,
-  play,
-  still,
-}: {
-  icon: ProcessStepIcon;
-  index: number;
-  size: "lg" | "sm";
-  play: boolean;
-  still: boolean;
-}) {
-  const band = index % 2 === 0 ? "border-primary" : "border-primary/55";
-  const lg = size === "lg";
-  return (
-    // outer span: the looping zoom; inner span: the entrance pop (zooms just past full size, then settles)
-    <motion.span
-      className="relative flex shrink-0 rounded-full"
-      animate={play && !still ? pulseZoom(index) : undefined}
-    >
-      <motion.span
-        className={`relative flex shrink-0 items-center justify-center rounded-full border-2 border-primary/50 bg-background ${lg ? "size-[104px] shadow-[0_0_48px_-6px_rgb(31_188_234/0.45)]" : "size-14 shadow-[0_0_28px_-6px_rgb(31_188_234/0.45)]"}`}
-        initial={still ? false : { opacity: 0, scale: 0.55 }}
-        animate={play ? { opacity: 1, scale: [0.55, 1.1, 1] } : undefined}
-        transition={{
-          duration: duration.slow,
-          ease: ease.outExpo,
-          delay: at(index, 0.12),
-          scale: { duration: duration.slow, times: [0, 0.55, 1], ease: "easeOut", delay: at(index, 0.12) },
-        }}
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="size-[22px] lg:size-7"
       >
-        {!still && (
-          <motion.span
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-primary shadow-[0_0_36px_rgb(31_188_234/0.65)]"
-            initial={{ opacity: 0 }}
-            animate={play ? pulseGlow(index) : undefined}
-          />
-        )}
-        <motion.span
-          className={`flex items-center justify-center rounded-full ${band} bg-card ${lg ? "size-[84px] border-[10px]" : "size-11 border-[5px]"}`}
-          initial={still ? false : { rotate: -90 }}
-          animate={play ? { rotate: 0 } : undefined}
-          transition={{ duration: duration.slow, ease: ease.outExpo, delay: at(index, 0.12) }}
-        >
-          <StepIcon name={icon} className={`text-primary ${lg ? "size-6" : "size-4.5"}`} />
-        </motion.span>
-      </motion.span>
-    </motion.span>
+        {icons[icon]}
+      </svg>
+    </span>
   );
 }
 
-const stepNumber = (i: number) => `Step ${String(i + 1).padStart(2, "0")}`;
+const STAGGER = 0.12;
 
 export default function ProcessTimeline() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const inView = useInView(ref, { once: true, amount: 0.25 });
   const still = useReducedMotion() ?? false;
   const play = inView || still;
-  const fade = (i: number, from: { x?: number; y?: number }, offset: number) => ({
-    initial: still ? false : { opacity: 0, ...from },
-    animate: play ? { opacity: 1, x: 0, y: 0 } : undefined,
-    transition: { duration: duration.base, ease: ease.outExpo, delay: at(i, offset) },
+  const timing = (index: number, offset = 0) => ({
+    duration: duration.base,
+    ease: ease.outExpo,
+    delay: index * STAGGER + offset,
+  });
+  const ringIn = (index: number) => ({
+    initial: still ? false : { opacity: 0, scale: 0.75 },
+    animate: play ? { opacity: 1, scale: 1 } : undefined,
+    transition: timing(index),
   });
 
   return (
-    <div ref={ref} className="w-full">
-      {/* md+: rings in a row, captions alternating above and below */}
-      <ol aria-label="DXG Successful Process" className="hidden w-full grid-cols-5 md:grid">
-        {successSteps.map((s, i) => {
-          const above = i % 2 === 0;
-          const caption = (
-            <motion.div
-              className="flex w-36 flex-col items-center gap-1 text-center"
-              {...fade(i, { y: above ? 12 : -12 }, 0.4)}
-            >
-              <p className="type-card-title-m text-primary">{stepNumber(i)}</p>
-              <p className="type-body-s text-muted-foreground">{s.copy}</p>
+    <div ref={ref}>
+      {/* lg+: rings in a row joined by a line, copy centred under each */}
+      <ol aria-label="How we work" className="isolate hidden grid-cols-5 lg:grid">
+        {methodology.map((step, index) => (
+          <li key={step.title} className="relative flex min-w-0 flex-col items-center px-4 text-center">
+            {index < methodology.length - 1 && (
+              <motion.span
+                aria-hidden="true"
+                className="absolute top-8 left-1/2 -z-10 h-0.5 w-full origin-left -translate-y-1/2 bg-primary/30"
+                initial={still ? false : { scaleX: 0 }}
+                animate={play ? { scaleX: 1 } : undefined}
+                transition={timing(index, 0.15)}
+              />
+            )}
+            <motion.div {...ringIn(index)}>
+              <StepRing icon={step.icon} index={index} />
             </motion.div>
-          );
-          const tick = (
-            <motion.span
-              aria-hidden="true"
-              className={`flex items-center ${above ? "flex-col origin-bottom" : "flex-col-reverse origin-top"}`}
-              initial={still ? false : { opacity: 0, scaleY: 0 }}
-              animate={play ? { opacity: 1, scaleY: 1 } : undefined}
-              transition={{ duration: duration.fast, ease: ease.outExpo, delay: at(i, 0.3) }}
+            <motion.div
+              className="mt-5 flex flex-col gap-3"
+              initial={still ? false : { opacity: 0, y: 12 }}
+              animate={play ? { opacity: 1, y: 0 } : undefined}
+              transition={timing(index, 0.1)}
             >
-              <span className="size-2 rounded-full bg-primary" />
-              <span className="h-4 w-px bg-primary/60" />
-            </motion.span>
-          );
-          return (
-            <li key={s.copy} className="flex flex-col items-center">
-              <div className="flex h-28 items-end justify-center">{above && caption}</div>
-              <div className="flex h-6 items-end">{above && tick}</div>
-              <div className="relative flex w-full justify-center">
-                {/* connector through the ring centres, drawn left to right */}
-                <motion.span
-                  aria-hidden="true"
-                  className={`absolute top-1/2 -z-10 h-0.5 origin-left -translate-y-1/2 bg-primary/35 ${i === 0 ? "left-1/2" : "left-0"} ${i === successSteps.length - 1 ? "right-1/2" : "right-0"}`}
-                  initial={still ? false : { scaleX: 0 }}
-                  animate={play ? { scaleX: 1 } : undefined}
-                  transition={{ duration: STEP * 1.6, ease: "linear", delay: at(i) }}
-                />
-                <StepRing icon={s.icon} index={i} size="lg" play={play} still={still} />
-              </div>
-              <div className="flex h-6 items-start">{!above && tick}</div>
-              <div className="flex h-28 items-start justify-center">{!above && caption}</div>
-            </li>
-          );
-        })}
+              <h3 className="text-[1.3125rem] leading-[1.571] font-medium text-primary">{step.title}</h3>
+              <p className="text-[0.9375rem] leading-[1.667] font-normal text-foreground/80">{step.copy}</p>
+            </motion.div>
+          </li>
+        ))}
       </ol>
 
-      {/* mobile: a vertical stepper, built top to bottom */}
-      <ol aria-label="DXG Successful Process" className="relative isolate flex w-full flex-col gap-6 md:hidden">
-        <motion.span
-          aria-hidden="true"
-          className="absolute top-7 bottom-7 left-7 -z-10 w-0.5 origin-top bg-primary/35"
-          initial={still ? false : { scaleY: 0 }}
-          animate={play ? { scaleY: 1 } : undefined}
-          transition={{ duration: STEP * successSteps.length, ease: "linear", delay: at(0) }}
-        />
-        {successSteps.map((s, i) => (
-          <li key={s.copy} className="flex items-center gap-4">
-            <StepRing icon={s.icon} index={i} size="sm" play={play} still={still} />
-            <motion.div className="flex flex-col gap-0.5" {...fade(i, { x: 16 }, 0.3)}>
-              <p className="type-card-title-m text-primary">{stepNumber(i)}</p>
-              <p className="type-body-s text-muted-foreground">{s.copy}</p>
+      {/* below lg: a vertical stepper, line runs ring centre to ring centre */}
+      <ol aria-label="How we work" className="isolate flex flex-col gap-[21px] lg:hidden">
+        {methodology.map((step, index) => (
+          <li key={step.title} className="relative flex items-start gap-4">
+            {index < methodology.length - 1 && (
+              <motion.span
+                aria-hidden="true"
+                className="absolute top-6 -bottom-[45px] left-6 -z-10 w-0.5 origin-top -translate-x-1/2 bg-primary/30"
+                initial={still ? false : { scaleY: 0 }}
+                animate={play ? { scaleY: 1 } : undefined}
+                transition={timing(index, 0.15)}
+              />
+            )}
+            <motion.div {...ringIn(index)}>
+              <StepRing icon={step.icon} index={index} />
+            </motion.div>
+            <motion.div
+              className="flex min-w-0 flex-1 flex-col gap-[3px] pt-1.5"
+              initial={still ? false : { opacity: 0, x: 12 }}
+              animate={play ? { opacity: 1, x: 0 } : undefined}
+              transition={timing(index, 0.08)}
+            >
+              <h3 className="text-[1.0625rem] leading-[1.59] font-medium text-primary">{step.title}</h3>
+              <p className="text-[0.8125rem] leading-[1.615] font-normal text-foreground/80">{step.copy}</p>
             </motion.div>
           </li>
         ))}

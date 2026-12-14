@@ -4,11 +4,12 @@ import MotionProvider from "@/component/motion/MotionProvider";
 import { allowIndexing, siteUrl } from "@/config/site";
 import "./globals.css";
 
-// Brand typeface (Figma "DXG Live" styles use Medium 500 + SemiBold 600).
+// Brand typeface (Figma "DXG Live" styles use Medium 500 + SemiBold 600; Regular 400 for the
+// About "How we work" copy).
 const josefinSans = Josefin_Sans({
   variable: "--font-josefin-sans",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 

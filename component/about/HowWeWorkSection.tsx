@@ -1,53 +1,42 @@
-import Reveal from "@/component/motion/Reveal";
 import ProcessTimeline from "@/component/about/ProcessTimeline";
-import { methodology } from "@/config/about";
+import Reveal from "@/component/motion/Reveal";
 
-// About → "How we work", added per client under the hero (it replaces the old "How We Show Up").
-// Concept from the client's current site: a five-ring "DXG Successful Process™" timeline on the left,
-// the methodology it runs on to the right. Restyled in this site's tokens: dark card panel, cyan rings,
-// Josefin type scale.
-
+// About → "How we work". The timeline changes direction rather than merely shrinking: it reads
+// left-to-right on desktop and top-to-bottom on small screens. Sizes follow the client's 1440 / 390
+// mockups.
 export default function HowWeWorkSection() {
   return (
-    <section aria-labelledby="how-we-work-heading" className="bg-background pb-12 md:pb-16 lg:pb-20">
-      <div className="site-container flex flex-col gap-8 md:gap-10 lg:gap-12">
-        {/* How We Work Header */}
-        <Reveal className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
-          <p className="type-eyebrow text-primary">Our process</p>
-          <h2 id="how-we-work-heading" className="type-section-h2 text-foreground">
-            How We <span className="text-primary">Work</span>
+    <section aria-labelledby="how-we-work-heading" className="bg-background pt-10 pb-12 md:py-16 lg:py-20">
+      <div className="site-container flex flex-col gap-7 max-lg:px-6 lg:gap-13.5">
+        <Reveal className="flex flex-col items-center text-center">
+          <p className="text-[0.71875rem] leading-normal font-medium tracking-[0.22em] text-muted-foreground/80 uppercase lg:text-sm">
+            How we work
+          </p>
+          <h2
+            id="how-we-work-heading"
+            className="mt-3 text-[1.875rem] leading-[1.2] font-semibold tracking-[-0.015em] text-foreground md:text-[2.5rem] lg:mt-4.5 lg:text-[3.25rem] lg:leading-[1.154]"
+          >
+            <span className="lg:hidden">
+              Clarity in the plan.
+              <br />
+              Control on show day.
+              <br />
+              <span className="text-primary">Confidence in the result.</span>
+            </span>
+            <span className="hidden lg:block">
+              Clarity in the plan. Control on show day.
+              <br />
+              <span className="text-primary">Confidence in the result.</span>
+            </span>
           </h2>
+          <p className="mt-2.5 text-sm leading-normal font-normal text-muted-foreground/90 lg:text-[1.09375rem] lg:leading-[1.6]">
+            Producer-led from first call to final recap.
+          </p>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="grid overflow-hidden rounded-feature border border-border lg:grid-cols-[1.05fr_1fr]">
-            {/* Process Timeline */}
-            <div className="relative isolate flex items-center bg-card p-6 md:p-10 lg:p-12">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_55%_at_30%_50%,rgb(31_188_234/0.16),transparent_70%)]"
-              />
-
-              <ProcessTimeline />
-            </div>
-
-            {/* Methodology */}
-            <div className="flex flex-col gap-8 border-t border-border bg-background/60 p-6 md:p-10 lg:border-t-0 lg:border-l lg:p-12">
-              <div className="flex flex-col gap-4">
-                <p className="type-eyebrow text-muted-foreground">DXG Successful Process™ Methodology</p>
-                <h3 className="type-statement text-foreground">
-                  We bring structure, clarity, and <span className="text-primary">consistency to every event.</span>
-                </h3>
-              </div>
-              <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                {methodology.map((m) => (
-                  <div key={m.title} className="flex flex-col gap-2">
-                    <dt className="type-card-title-l text-primary">{m.title}</dt>
-                    <dd className="type-body-m text-muted-foreground">{m.copy}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+          <div className="rounded-card border border-border/70 bg-card px-[22px] py-6 lg:rounded-[28px] lg:px-8 lg:py-12">
+            <ProcessTimeline />
           </div>
         </Reveal>
       </div>
